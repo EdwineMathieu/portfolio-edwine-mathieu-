@@ -1,0 +1,82 @@
+/* ==========================================================
+   Proposition B — « L'équilibre » appliquée aux études de cas.
+   Chargé après le <style> de chaque page : redéfinit la palette
+   et ajoute les touches de la signature (serif, fil cognac).
+   ========================================================== */
+
+:root {
+  --accent: #1F4F5E;
+  --accent-soft: #ECEAE5;
+  --accent-border: #C9D2D2;
+  --bg-app: #F5F3EF;
+  --text-main: #1D2024;
+  --text-body: #34383E;
+  --text-muted: #5D6168;
+  --text-faint: #686C72;
+  --border-soft: #E7E3DC;
+  --border-light: #DEDAD3;
+  --cognac: #A8653F;
+  --cognac-text: #8F5232;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+body { background: var(--bg-app); }
+
+.site-nav { background: rgba(245, 243, 239, 0.92); }
+.site-nav-item:hover, .lang-switch, .back-to-top:hover { background: #ECE8E2; }
+.back-pill { font-weight: 600; }
+
+h1 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h2 { font-weight: 600; letter-spacing: -0.015em; }
+
+.eyebrow { color: var(--accent); letter-spacing: 0.12em; }
+
+.subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-body);
+}
+
+.hero-photo { border-radius: 8px; }
+.case-figure img, .mini-carousel { border-radius: 8px; }
+
+/* Citations : la serif apporte l'émotion, le fil cognac la signature */
+.quote-shift {
+  border-left: 2px solid var(--cognac);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 0 8px 24px;
+}
+
+.quote-shift blockquote {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.flow-line {
+  font-weight: 600;
+  background: #FFFFFF;
+  border-color: var(--border-light);
+  border-radius: 8px;
+}
+
+.impact-stat { border-radius: 8px; }
+
+.impact-stat-value {
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+}
+
+.pill { border-radius: 999px; }
+
+hr.divider { border-top-color: var(--border-light); }

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="doc-title">Edwine Mathieu — Product Designer Senior</title>
-<meta name="description" content="Portfolio d'Edwine Mathieu, Product Designer Senior — SaaS, Embedded Finance, IA." data-i18n-attr="content" data-i18n="meta-description">
+<meta name="description" content="Portfolio d'Edwine Mathieu, Product Designer Senior — mobilité, luxe et logiciel : façonner les expériences de demain." data-i18n-attr="content" data-i18n="meta-description">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -39,11 +39,21 @@
           <span class="badge-dot"></span>
           <span data-i18n="badge-available">Disponible pour de nouveaux projets</span>
         </div>
-        <h1 class="hero-title">
-          <span data-i18n="hero-name">Edwine Mathieu</span><br><span class="accent hero-role" data-i18n="hero-role">Product Designer Senior</span>
-        </h1>
-        <p class="hero-text" data-i18n="hero-text">
-          6 ans d'expérience à piloter des produits SaaS de bout en bout — de la discovery au lancement — pour des équipes produit françaises et internationales, du SaaS de facturation à l'intégration d'agents IA.
+        <div class="hero-kicker">
+          <span data-i18n="hero-name">Edwine Mathieu</span> — <span class="hero-role" data-i18n="hero-role">Product Designer Senior</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero-title">Façonner les expériences <span class="serif-accent">de demain.</span></h1>
+        <div class="sector-picker" role="group" aria-labelledby="sector-label-home">
+          <span class="sector-label" id="sector-label-home" data-i18n="sector-label">Vous recrutez pour</span>
+          <div class="sector-options">
+            <button type="button" class="sector-btn" data-sector="tout" aria-pressed="true" data-i18n="sector-tout">Tout voir</button>
+            <button type="button" class="sector-btn" data-sector="mobilite" aria-pressed="false" data-i18n="sector-mobilite">Mobilité</button>
+            <button type="button" class="sector-btn" data-sector="luxe" aria-pressed="false" data-i18n="sector-luxe">Mode &amp; luxe</button>
+            <button type="button" class="sector-btn" data-sector="tech" aria-pressed="false" data-i18n="sector-tech">Tech &amp; logiciel</button>
+          </div>
+        </div>
+        <p class="hero-text sector-pitch" aria-live="polite">
+          Product Designer Senior, 6 ans d'expérience. Mobilité, luxe et logiciel : je conçois des produits complexes rendus simples, précis et faits pour durer — de la discovery au lancement.
         </p>
         <div class="hero-actions">
           <a href="#" class="btn btn-primary" data-nav="projets" data-i18n="btn-voir-projets">Voir les projets</a>
@@ -94,9 +104,17 @@
         </div>
         <div class="eyebrow" style="margin-top:28px" data-i18n="project-types-eyebrow">Types de projets</div>
         <div class="pill-row">
+          <div class="pill pill-outline" data-i18n="type-mobilite">Mobilité &amp; automobile</div>
+          <div class="pill pill-outline" data-i18n="type-luxe">Mode &amp; luxe</div>
           <div class="pill pill-outline">SaaS</div>
           <div class="pill pill-outline">Software</div>
           <div class="pill pill-outline">E-commerce</div>
+        </div>
+        <div class="eyebrow eyebrow-thread" data-i18n="offscreen-eyebrow">Hors écran</div>
+        <div class="pill-row">
+          <div class="pill pill-outline pill-thread" data-i18n="offscreen-couture">Couture</div>
+          <div class="pill pill-outline pill-thread" data-i18n="offscreen-peinture">Peinture</div>
+          <div class="pill pill-outline pill-thread" data-i18n="offscreen-musees">Musées</div>
         </div>
       </div>
     </section>
@@ -106,8 +124,8 @@
         <h2 data-i18n="key-projects-title">Projets clés</h2>
         <a href="#" class="link-arrow" data-nav="projets" data-i18n="all-projects-link">Tous les projets →</a>
       </div>
-      <div class="featured-grid">
-        <a class="project-card" href="agent-ia-case-study.html">
+      <div class="featured-grid" id="featured-grid" aria-live="polite">
+        <a class="project-card" href="agent-ia-case-study.html" data-sector="tech">
           <div class="project-thumb">
             <img class="photo" src="images/agent-ia-hero.png" alt="Assistant IA — EBP Open Line" data-placeholder="Assistant IA — EBP Open Line">
           </div>
@@ -120,20 +138,7 @@
             <div class="project-blurb" data-i18n="gal-agent-ia-blurb">Recherche utilisateurs et pilotage produit pour l'intégration d'un assistant IA dans la suite EBP Open Line.</div>
           </div>
         </a>
-        <a class="project-card" href="hubbix-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/hubbix-hero.png" alt="Hubbix Bâtiment — captures produit" data-placeholder="Hubbix Bâtiment — captures produit">
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag">SaaS · EBP / Cegid</div>
-              <div class="project-date">2022–2025</div>
-            </div>
-            <div class="project-title">EBP Hubbix Bâtiment</div>
-            <div class="project-blurb" data-i18n="feat-hubbix-blurb">Facturation pensée pour les artisans du bâtiment — de la discovery au lancement.</div>
-          </div>
-        </a>
-        <a class="project-card" href="automobile-case-study.html">
+        <a class="project-card" href="automobile-case-study.html" data-sector="mobilite">
           <div class="project-thumb">
             <img class="photo" src="images/automobile-mobilite.png" alt="Automobile &amp; Mobilité — mobilité connectée et durable" data-placeholder="Automobile &amp; Mobilité">
           </div>
@@ -144,6 +149,19 @@
             </div>
             <div class="project-title">Automobile &amp; Mobilité</div>
             <div class="project-blurb" data-i18n="gal-automobile-blurb">Cockpit numérique HMI pour véhicule électrique — écran conducteur et écran central.</div>
+          </div>
+        </a>
+        <a class="project-card" href="hermes-case-study.html" data-sector="luxe">
+          <div class="project-thumb">
+            <img class="photo photo-align-top" src="images/hermes-page.png" alt="Hermès — explorations" data-placeholder="Hermès — explorations">
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <div class="project-tag" data-i18n="luxe-tag">Coup de cœur · Luxe</div>
+              <div class="project-date">2025</div>
+            </div>
+            <div class="project-title">Hermès</div>
+            <div class="project-blurb" data-i18n="gal-luxe-blurb">Exploration des codes visuels et de l'UX du secteur du luxe, à travers Hermès.</div>
           </div>
         </a>
       </div>
@@ -293,8 +311,18 @@
         Études de cas produit, du SaaS de facturation à l'intégration d'agents IA, ainsi que quelques projets freelance et explorations personnelles.
       </p>
 
-      <div class="project-gallery">
-        <a class="project-card" href="agent-ia-case-study.html">
+      <div class="sector-picker" role="group" aria-labelledby="sector-label-projets">
+        <span class="sector-label" id="sector-label-projets" data-i18n="sector-label">Vous recrutez pour</span>
+        <div class="sector-options">
+          <button type="button" class="sector-btn" data-sector="tout" aria-pressed="true" data-i18n="sector-tout">Tout voir</button>
+          <button type="button" class="sector-btn" data-sector="mobilite" aria-pressed="false" data-i18n="sector-mobilite">Mobilité</button>
+          <button type="button" class="sector-btn" data-sector="luxe" aria-pressed="false" data-i18n="sector-luxe">Mode &amp; luxe</button>
+          <button type="button" class="sector-btn" data-sector="tech" aria-pressed="false" data-i18n="sector-tech">Tech &amp; logiciel</button>
+        </div>
+      </div>
+
+      <div class="project-gallery" id="project-gallery">
+        <a class="project-card" href="agent-ia-case-study.html" data-sector="tech">
           <div class="project-thumb">
             <img class="photo" src="images/agent-ia-hero.png" alt="Assistant IA — EBP Open Line" data-placeholder="Assistant IA — EBP Open Line">
           </div>
@@ -307,7 +335,7 @@
             <div class="project-blurb" data-i18n="gal-agent-ia-blurb">Recherche utilisateurs et pilotage produit pour l'intégration d'un assistant IA dans la suite EBP Open Line.</div>
           </div>
         </a>
-        <a class="project-card" href="hubbix-case-study.html">
+        <a class="project-card" href="hubbix-case-study.html" data-sector="tech">
           <div class="project-thumb">
             <img class="photo photo-align-top-left" src="images/hubbix-hero.png" alt="Hubbix Bâtiment — captures produit" data-placeholder="Hubbix Bâtiment — captures produit">
           </div>
@@ -320,7 +348,7 @@
             <div class="project-blurb" data-i18n="feat-hubbix-blurb">Facturation pensée pour les artisans du bâtiment — de la discovery au lancement.</div>
           </div>
         </a>
-        <a class="project-card" href="openline-case-study.html">
+        <a class="project-card" href="openline-case-study.html" data-sector="tech">
           <div class="project-thumb">
             <img class="photo" src="images/openline-hero.png" alt="EBP Open Line — rapprochement factures / dépenses assisté par IA" data-placeholder="EBP Open Line">
           </div>
@@ -333,7 +361,7 @@
             <div class="project-blurb">Faire évoluer l'expérience d'un logiciel historique sans pouvoir le refondre.</div>
           </div>
         </a>
-        <a class="project-card" href="automobile-case-study.html">
+        <a class="project-card" href="automobile-case-study.html" data-sector="mobilite">
           <div class="project-thumb">
             <img class="photo" src="images/automobile-mobilite.png" alt="Automobile &amp; Mobilité — mobilité connectée et durable" data-placeholder="Automobile &amp; Mobilité">
           </div>
@@ -346,7 +374,7 @@
             <div class="project-blurb" data-i18n="gal-automobile-blurb">Cockpit numérique HMI pour véhicule électrique — écran conducteur et écran central.</div>
           </div>
         </a>
-        <a class="project-card" href="citymoov-case-study.html">
+        <a class="project-card" href="citymoov-case-study.html" data-sector="mobilite">
           <div class="project-thumb">
             <img class="photo" src="images/citymoov-miniature.png" alt="City Moov — application mobilité" data-placeholder="City Moov — application mobilité">
           </div>
@@ -359,7 +387,7 @@
             <div class="project-blurb" data-i18n="gal-citymoov-blurb">Prototype de mobilité intégrée pensé pour la transition écologique et l'accessibilité.</div>
           </div>
         </a>
-        <a class="project-card" href="finance-case-study.html">
+        <a class="project-card" href="finance-case-study.html" data-sector="tech">
           <div class="project-thumb">
             <img class="photo photo-align-top-left" src="images/finance-hero.png" alt="Finance embarquée + IA" data-placeholder="Finance embarquée + IA">
           </div>
@@ -372,7 +400,7 @@
             <div class="project-blurb" data-i18n="feat-finance-blurb">Parcours d'activation de compte pro et co-conception d'un chatbot métier.</div>
           </div>
         </a>
-        <a class="project-card" href="cegid-case-study.html">
+        <a class="project-card" href="cegid-case-study.html" data-sector="luxe tech">
           <div class="project-thumb">
             <img class="photo photo-align-center" src="images/cegid-hero.jpg" alt="Cegid — Brand Redesign 2026" data-placeholder="Cegid — Brand Redesign 2026">
           </div>
@@ -385,7 +413,7 @@
             <div class="project-blurb" data-i18n="feat-cegid-blurb">Tests de 5 directions artistiques auprès de 100 utilisateurs pour orienter la marque.</div>
           </div>
         </a>
-        <a class="project-card" href="yij-case-study.html">
+        <a class="project-card" href="yij-case-study.html" data-sector="">
           <div class="project-thumb">
             <img class="photo" src="images/yij-hero.png" alt="Yvelines Info Jeunes — refonte site" data-placeholder="Yvelines Info Jeunes — refonte site">
           </div>
@@ -398,7 +426,7 @@
             <div class="project-blurb" data-i18n="gal-yij-blurb">Refonte complète d'un site jeunesse, de la recherche utilisateurs au développement WordPress.</div>
           </div>
         </a>
-        <a class="project-card" href="cep-case-study.html">
+        <a class="project-card" href="cep-case-study.html" data-sector="">
           <div class="project-thumb">
             <img class="photo" src="images/cep-idf.png" alt="CEP Paritaire IDF &amp; Crésus IDF" data-placeholder="CEP Paritaire IDF &amp; Crésus IDF">
           </div>
@@ -411,7 +439,7 @@
             <div class="project-blurb" data-i18n="gal-cep-blurb">Site responsive multi-publics et refonte de parcours pour deux structures institutionnelles.</div>
           </div>
         </a>
-        <a class="project-card" href="hermes-case-study.html">
+        <a class="project-card" href="hermes-case-study.html" data-sector="luxe">
           <div class="project-thumb">
             <img class="photo photo-align-top" src="images/hermes-page.png" alt="Hermès — explorations" data-placeholder="Hermès — explorations">
           </div>

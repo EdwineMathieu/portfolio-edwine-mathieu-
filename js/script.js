@@ -382,10 +382,23 @@
     'luxe-t1': 'Exploring the digital world of Hermès to understand the visual codes and user experience of the luxury and fashion sector — how design elevates brand image while optimizing customer journeys.',
     'tag-luxe': 'Luxury',
 
+    'hero-title': 'Shaping the experiences <span class="serif-accent">of tomorrow.</span>',
+    'sector-label': 'You are hiring for',
+    'sector-tout': 'Everything',
+    'sector-mobilite': 'Mobility',
+    'sector-luxe': 'Fashion &amp; luxury',
+    'sector-tech': 'Tech &amp; software',
+    'type-mobilite': 'Mobility &amp; automotive',
+    'type-luxe': 'Fashion &amp; luxury',
+    'offscreen-eyebrow': 'Off screen',
+    'offscreen-couture': 'Sewing',
+    'offscreen-peinture': 'Painting',
+    'offscreen-musees': 'Museums',
+
     'tools-eyebrow': 'Tools',
     'lightbox-hint': 'Double-click to zoom — Esc to close',
     'doc-title': 'Edwine Mathieu — Senior Product Designer',
-    'meta-description': 'Portfolio of Edwine Mathieu, Senior Product Designer — SaaS, Embedded Finance, AI.'
+    'meta-description': 'Portfolio of Edwine Mathieu, Senior Product Designer — mobility, luxury and software: shaping the experiences of tomorrow.'
   };
 
   var LANG_KEY = 'site-lang';
@@ -417,6 +430,7 @@
     });
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     typewriterHeroRole();
+    applySector(currentSector, false);
   }
 
   // Types out the hero role (e.g. "Product Designer Senior") one letter at
@@ -449,6 +463,111 @@
       applyLanguage(btn.dataset.lang);
     });
   });
+
+  // ===== Proposition B — sélecteur « Vous recrutez pour » =====
+  // Adapte l'accroche, la sélection de projets clés de l'accueil et met en
+  // avant les projets du secteur dans la galerie. Le secteur peut aussi
+  // être passé dans l'URL (index.html?secteur=mobilite|luxe|tech) pour
+  // envoyer à chaque recruteur un lien déjà adapté.
+  var SECTOR_KEY = 'site-sector';
+  var SECTORS = ['tout', 'mobilite', 'luxe', 'tech'];
+  var SECTOR_ALIASES = {
+    all: 'tout', mobility: 'mobilite', auto: 'mobilite', automobile: 'mobilite',
+    luxury: 'luxe', mode: 'luxe', fashion: 'luxe', software: 'tech', logiciel: 'tech'
+  };
+  var SECTOR_PITCH = {
+    fr: {
+      tout: "Product Designer Senior, 6 ans d'expérience. Mobilité, luxe et logiciel : je conçois des produits complexes rendus simples, précis et faits pour durer — de la discovery au lancement.",
+      mobilite: "Interfaces de bord, véhicule défini par logiciel, recharge : des expériences lisibles en conduite, qui restent claires au fil des mises à jour.",
+      luxe: "Marques exigeantes et parcours premium : traduire en ligne la qualité d'une matière, d'un geste, d'un savoir-faire. Couturière et peintre à mes heures.",
+      tech: "Logiciels métier et IA : de la recherche au produit livré, rendre le complexe évident. Mon dernier lancement : 80 utilisateurs actifs en 20 jours."
+    },
+    en: {
+      tout: "Senior Product Designer, 6 years of experience. Mobility, luxury and software: I design complex products made simple, precise and built to last — from discovery to launch.",
+      mobilite: "In-car interfaces, software-defined vehicles, charging: experiences that stay readable while driving and clear through every update.",
+      luxe: "Demanding brands and premium journeys: bringing the quality of a material, a gesture, a craft online. A dressmaker and painter in my spare time.",
+      tech: "Business software and AI: from research to shipped product, making the complex obvious. My latest launch: 80 active users in 20 days."
+    }
+  };
+  var FEATURED_BY_SECTOR = {
+    tout: ['agent-ia-case-study.html', 'automobile-case-study.html', 'hermes-case-study.html'],
+    mobilite: ['automobile-case-study.html', 'citymoov-case-study.html', 'agent-ia-case-study.html'],
+    luxe: ['hermes-case-study.html', 'cegid-case-study.html', 'agent-ia-case-study.html'],
+    tech: ['agent-ia-case-study.html', 'hubbix-case-study.html', 'openline-case-study.html']
+  };
+  var featuredGrid = document.getElementById('featured-grid');
+  var projectGallery = document.getElementById('project-gallery');
+  var sectorButtons = document.querySelectorAll('.sector-btn');
+  var sectorPitch = document.querySelector('.sector-pitch');
+  var currentSector = 'tout';
+
+  function normalizeSector(value) {
+    if (!value) return null;
+    value = String(value).toLowerCase();
+    value = SECTOR_ALIASES[value] || value;
+    return SECTORS.indexOf(value) > -1 ? value : null;
+  }
+
+  function renderFeatured(sector) {
+    if (!featuredGrid || !projectGallery) return;
+    var hrefs = FEATURED_BY_SECTOR[sector] || FEATURED_BY_SECTOR.tout;
+    var fragment = document.createDocumentFragment();
+    hrefs.forEach(function (href) {
+      var source = projectGallery.querySelector('.project-card[href="' + href + '"]');
+      if (!source) return;
+      var clone = source.cloneNode(true);
+      clone.removeAttribute('style');
+      clone.classList.remove('reveal-done', 'is-dimmed');
+      fragment.appendChild(clone);
+    });
+    if (!fragment.childNodes.length) return;
+    featuredGrid.innerHTML = '';
+    featuredGrid.appendChild(fragment);
+  }
+
+  function applySector(sector, persist) {
+    sector = normalizeSector(sector) || 'tout';
+    currentSector = sector;
+    sectorButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.sector === sector));
+    });
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
+    if (sectorPitch) sectorPitch.textContent = SECTOR_PITCH[lang][sector];
+    renderFeatured(sector);
+    if (projectGallery) {
+      projectGallery.querySelectorAll('.project-card').forEach(function (card) {
+        var tags = (card.dataset.sector || '').split(' ');
+        var isMatch = sector === 'tout' || tags.indexOf(sector) > -1;
+        card.classList.toggle('is-dimmed', !isMatch);
+        card.style.order = isMatch ? '0' : '1';
+      });
+    }
+    if (persist) {
+      try { sessionStorage.setItem(SECTOR_KEY, sector); } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        if (sector === 'tout') url.searchParams.delete('secteur');
+        else url.searchParams.set('secteur', sector);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+  }
+
+  sectorButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applySector(btn.dataset.sector, true);
+    });
+  });
+
+  var initialSector = null;
+  try {
+    var params = new URLSearchParams(window.location.search);
+    initialSector = normalizeSector(params.get('secteur') || params.get('sector'));
+  } catch (e) {}
+  if (!initialSector) {
+    try { initialSector = normalizeSector(sessionStorage.getItem(SECTOR_KEY)); } catch (e) {}
+  }
+  applySector(initialSector || 'tout', false);
 
   var savedLang = 'fr';
   try { savedLang = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) {}

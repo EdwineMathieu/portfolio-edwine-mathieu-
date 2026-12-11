@@ -1,14 +1,20 @@
+/* Proposition B — « L'équilibre » : base sobre (ivoire, graphite),
+   un accent bleu pétrole, le cognac réservé aux détails. */
 :root {
-  --accent: oklch(0.5 0.13 258);
-  --accent-soft: oklch(0.95 0.008 90);
-  --accent-border: oklch(0.85 0.03 258);
-  --bg-app: oklch(0.985 0.004 90);
-  --text-main: oklch(0.22 0.01 260);
-  --text-body: oklch(0.3 0.01 260);
-  --text-muted: oklch(0.45 0.01 260);
-  --text-faint: oklch(0.5 0.01 260);
-  --border-soft: oklch(0.92 0.005 90);
-  --border-light: oklch(0.9 0.005 90);
+  --accent: #1F4F5E;
+  --accent-soft: #ECEAE5;
+  --accent-border: #C9D2D2;
+  --bg-app: #F5F3EF;
+  --text-main: #1D2024;
+  --text-body: #34383E;
+  --text-muted: #5D6168;
+  --text-faint: #686C72;
+  --border-soft: #E7E3DC;
+  --border-light: #DEDAD3;
+  --cognac: #A8653F;
+  --cognac-text: #8F5232;
+  --thumb-bg: #E9E6E0;
+  --font-serif: 'Instrument Serif', Georgia, serif;
 }
 
 * { box-sizing: border-box; }
@@ -20,7 +26,7 @@ html, body {
 }
 
 body {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   background: var(--bg-app);
   color: var(--text-main);
   min-height: 100vh;
@@ -52,7 +58,7 @@ body {
 }
 
 .nav-logo {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-weight: 700;
   font-size: 19px;
   letter-spacing: -0.02em;
@@ -175,7 +181,7 @@ body {
 }
 
 .hero-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 56px;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -312,7 +318,7 @@ a.is-copied {
 }
 
 .stat-value {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 34px;
   font-weight: 700;
   color: var(--accent);
@@ -431,7 +437,7 @@ a.is-copied {
 }
 
 .section-head h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 30px;
   font-weight: 700;
   margin: 0;
@@ -512,7 +518,7 @@ a.is-copied {
 }
 
 .project-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 6px;
@@ -585,7 +591,7 @@ a.is-copied {
 }
 
 .page-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 40px;
   font-weight: 700;
   margin: 0 0 8px;
@@ -593,7 +599,7 @@ a.is-copied {
 }
 
 .cv-hero-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -641,7 +647,7 @@ a.is-copied {
 }
 
 .experience-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 19px;
   font-weight: 600;
   margin-bottom: 12px;
@@ -978,7 +984,7 @@ a.is-copied {
 
 .case-wide-viewer-title {
   grid-column: 1 / -1;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 21px;
   font-weight: 700;
   color: var(--text-main);
@@ -1088,7 +1094,7 @@ a.is-copied {
 }
 
 .case-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 28px;
   font-weight: 700;
   margin: 0 0 20px;
@@ -1114,7 +1120,7 @@ a.is-copied {
 }
 
 .case-usecases-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 24px;
   font-weight: 700;
   color: var(--text-main);
@@ -1123,7 +1129,7 @@ a.is-copied {
 }
 
 .case-usecase-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 21px;
   font-weight: 700;
   color: var(--text-main);
@@ -1181,7 +1187,7 @@ a.is-copied {
 }
 
 .case-stat-value {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 20px;
   font-weight: 700;
   color: var(--accent);
@@ -1583,3 +1589,147 @@ a.is-copied {
     font-size: 13px;
   }
 }
+
+/* ==========================================================
+   Proposition B — « L'équilibre »
+   Une base neutre que chaque secteur reconnaît (mobilité,
+   luxe, tech) et une signature personnelle dans les détails.
+   ========================================================== */
+
+.nav { background: rgba(245, 243, 239, 0.92); }
+.nav-item:hover, .lang-switch { background: #ECE8E2; }
+.nav-logo { font-weight: 600; }
+
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+/* Hero */
+.badge-dot { background: var(--cognac); }
+
+.hero-kicker {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 18px;
+}
+
+.hero-kicker .hero-role { font-weight: 400; color: var(--text-muted); }
+
+.hero-title {
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.0;
+  letter-spacing: -0.025em;
+  margin: 0 0 32px;
+}
+
+/* Sélecteur « Vous recrutez pour » */
+.sector-picker { margin: 0 0 24px; }
+
+.sector-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.sector-options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.sector-btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid #CFCBC4;
+  background: #FFFFFF;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.sector-btn:hover { border-color: var(--text-main); }
+
+.sector-btn[aria-pressed="true"] {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: #F5F3EF;
+}
+
+.sector-btn:focus-visible { outline: 2px solid var(--cognac); outline-offset: 2px; }
+
+.sector-pitch {
+  padding-left: 20px;
+  border-left: 2px solid var(--cognac);
+  min-height: 3.2em;
+}
+
+#view-projets .sector-picker { margin: -16px 0 40px; }
+
+/* Boutons */
+.btn { border-radius: 6px; }
+.btn-outline { border-color: #CFCBC4; }
+
+/* Vignettes de projet : un cadre commun, la capture centrée */
+.project-card {
+  border-radius: 8px;
+  border-color: var(--border-soft);
+  transition: transform .2s, opacity .3s ease;
+}
+
+.project-thumb {
+  background: var(--thumb-bg);
+  padding: 7% 7% 0;
+  overflow: hidden;
+}
+
+.project-thumb .photo {
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 10px 28px rgba(29, 32, 36, 0.10);
+}
+
+.project-thumb .photo.is-placeholder { box-shadow: none; }
+
+.project-tag, .project-date { color: var(--accent); letter-spacing: 0.1em; }
+.project-date { color: var(--text-faint); font-weight: 500; }
+
+.project-title { font-size: 20px; letter-spacing: -0.01em; }
+
+/* Projets hors du secteur choisi : en retrait */
+.project-card.is-dimmed { opacity: 0.3; }
+.project-card.is-dimmed:hover { opacity: 0.85; }
+
+/* Titres */
+.section-head h2, .page-title { font-weight: 600; letter-spacing: -0.02em; }
+.eyebrow { color: var(--accent); letter-spacing: 0.12em; }
+
+/* Signature : le fil cognac */
+.eyebrow-thread { color: var(--cognac-text); }
+
+.pill-thread {
+  border-color: var(--cognac);
+  color: var(--cognac-text);
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  .hero-title { font-size: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .sector-btn { transition: none; }
+}
+
+/* La galerie révèle ses cartes avec une animation qui force l'opacité :
+   le retrait des projets hors secteur doit passer par-dessus. */
+.project-gallery .project-card.is-dimmed { opacity: 0.3 !important; }
+.project-gallery .project-card.is-dimmed:hover { opacity: 0.85 !important; }
