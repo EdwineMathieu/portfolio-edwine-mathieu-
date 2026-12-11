@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hermès — Étude de cas</title>
+<title data-i18n="doc-title">Hermès — Étude de cas</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,8 +57,8 @@
   <a href="index.html#view-projets" class="back-pill" data-i18n="nav-back">← Retour à la page projets</a>
   <nav class="site-nav-links" aria-label="Navigation principale">
     <a class="site-nav-item" href="index.html" data-i18n="nav-home">Accueil</a>
-    <a class="site-nav-item" href="index.html#view-cv" data-i18n="nav-cv">CV</a>
     <a class="site-nav-item" href="index.html#view-projets" data-i18n="nav-projects">Projets</a>
+    <a class="site-nav-item" href="index.html#view-cv" data-i18n="nav-cv">CV</a>
     <div class="lang-switch" role="group" aria-label="Langue / Language">
       <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -132,6 +132,7 @@
 
 <script>
   var TRANSLATIONS_EN = {
+    'doc-title': 'Hermès — Case study',
     'nav-back': '← Back to portfolio', 'nav-home': 'Home', 'nav-cv': 'Resume', 'nav-projects': 'Projects',
     'cs-eyebrow': 'Case study',
     'cs-h1': 'Hermès',
@@ -160,8 +161,8 @@
       try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
     }
     langButtons.forEach(function (btn) { btn.addEventListener('click', function () { applyLanguage(btn.dataset.lang); }); });
-    var savedLang = 'fr';
-    try { savedLang = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) {}
+    var savedLang = 'en';
+    try { savedLang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
     if (savedLang === 'en') applyLanguage('en');
   })();
 </script>

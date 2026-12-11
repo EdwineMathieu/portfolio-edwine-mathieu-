@@ -384,6 +384,11 @@
 
     'tools-eyebrow': 'Tools',
     'lightbox-hint': 'Double-click to zoom — Esc to close',
+    'openline-tag': 'Legacy SaaS · EBP',
+    'openline-date': '2022–Present',
+    'openline-blurb': 'Improving the experience of legacy software without being able to rebuild it.',
+    'exp1-period': '09/2022 – Present',
+    'automobile-title': 'Automotive &amp; Mobility',
     'doc-title': 'Edwine Mathieu — Senior Product Designer',
     'meta-description': 'Portfolio of Edwine Mathieu, Senior Product Designer — SaaS, Embedded Finance, AI.'
   };
@@ -450,8 +455,8 @@
     });
   });
 
-  var savedLang = 'fr';
-  try { savedLang = localStorage.getItem(LANG_KEY) || 'fr'; } catch (e) {}
+  var savedLang = 'en';
+  try { savedLang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
   if (savedLang === 'en') {
     applyLanguage('en');
   } else {
