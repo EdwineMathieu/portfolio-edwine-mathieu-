@@ -5,55 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="doc-title">Edwine Mathieu — Product Designer Senior</title>
 <meta name="description" content="Portfolio d'Edwine Mathieu, Product Designer Senior — SaaS, Embedded Finance, IA." data-i18n-attr="content" data-i18n="meta-description">
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="icon" type="image/png" href="images/favicon.png?v=3">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=3">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
 
-<header class="nav">
-  <div class="nav-logo" data-nav="accueil">
-    <img src="images/favicon.png" alt="" class="nav-logo-icon" aria-hidden="true">
-    <span>E.M — Product Designer</span>
-  </div>
-  <nav class="nav-links" aria-label="Navigation principale">
-    <button type="button" class="nav-item is-active" data-view="accueil" aria-current="page" data-i18n="nav-accueil">Accueil</button>
-    <button type="button" class="nav-item" data-view="projets" data-i18n="nav-projets">Projets</button>
-    <button type="button" class="nav-item" data-view="cv" data-i18n="nav-cv">CV</button>
+<header class="site-header">
+  <a class="brand" href="#" data-nav="accueil"><strong>Edwine Mathieu</strong> <span class="brand-role">— Product Designer</span></a>
+  <nav class="header-links" aria-label="Navigation principale">
+    <button type="button" class="header-link is-active" data-view="accueil" aria-current="page" data-i18n="nav-accueil">Accueil</button>
+    <button type="button" class="header-link" data-view="projets" data-i18n="nav-projets">Projets</button>
+    <button type="button" class="header-link" data-nav="accueil" data-anchor="methode" data-i18n="nav-method">Méthode</button>
+    <button type="button" class="header-link" data-nav="accueil" data-anchor="atelier" data-i18n="nav-studio">L'atelier</button>
+    <button type="button" class="header-link" data-view="cv" data-i18n="nav-cv">CV</button>
+  </nav>
+  <div class="header-actions">
     <div class="lang-switch" role="group" aria-label="Langue / Language">
       <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
-  </nav>
+    <a class="header-cta" href="mailto:edwmathieu@gmail.com" data-i18n="nav-contact">Me contacter</a>
+  </div>
 </header>
 
 <main>
   <!-- ===== ACCUEIL ===== -->
   <section id="view-accueil" class="view is-active" data-view-panel="accueil">
+    <div class="hero-band">
     <section class="hero">
       <div class="hero-copy">
         <div class="badge">
           <span class="badge-dot"></span>
           <span data-i18n="badge-available">Disponible pour de nouveaux projets</span>
         </div>
-        <h1 class="hero-title">
-          <span data-i18n="hero-name">Edwine Mathieu</span><br><span class="accent hero-role" data-i18n="hero-role">Product Designer Senior</span>
-        </h1>
+        <div class="hero-eyebrow" data-i18n="hero-eyebrow">Product Designer · Exploratrice</div>
+        <h1 class="hero-title" data-i18n="hero-title">Façonner les<br>expériences <em>de<br>demain.</em></h1>
         <p class="hero-text" data-i18n="hero-text">
           6 ans d'expérience à piloter des produits SaaS de bout en bout — de la discovery au lancement — pour des équipes produit françaises et internationales, du SaaS de facturation à l'intégration d'agents IA.
         </p>
-        <div class="hero-actions">
-          <a href="#" class="btn btn-primary" data-nav="projets" data-i18n="btn-voir-projets">Voir les projets</a>
-          <a href="mailto:edwmathieu@gmail.com" class="btn btn-outline">edwmathieu@gmail.com</a>
-        </div>
       </div>
-      <div class="hero-portrait">
-        <img class="photo" src="images/profil-edwine.jpg" alt="Photo de profil d'Edwine Mathieu" data-placeholder="Photo de profil">
-      </div>
+      <figure class="illu illu-bino">
+        <svg viewBox="40 30 320 230" role="img" aria-label="Une paire de jumelles regarde en haut, à gauche puis à droite" data-i18n="illu-bino-label" data-i18n-attr="aria-label">
+          <clipPath id="ib-left"><circle cx="130" cy="172" r="45"/></clipPath>
+          <clipPath id="ib-right"><circle cx="270" cy="172" r="45"/></clipPath>
+          <g class="ib-bino">
+            <path class="ib-sk" d="M70 168 L114 80 C122 62 148 56 164 66 C176 73 180 88 177 100 L176 150"/>
+            <path class="ib-sk" transform="translate(400 0) scale(-1 1)" d="M70 168 L114 80 C122 62 148 56 164 66 C176 73 180 88 177 100 L176 150"/>
+            <path class="ib-ln" d="M176 108 C188 116 212 116 224 108"/>
+            <path class="ib-ln" d="M178 128 L222 128 M178 148 L222 148"/>
+            <circle class="ib-sk" cx="130" cy="172" r="62"/>
+            <circle class="ib-glass" cx="130" cy="172" r="45"/>
+            <g clip-path="url(#ib-left)"><g class="ib-pupil">
+              <circle cx="130" cy="172" r="29.9" fill="#F5F3EF" stroke="#1D2024" stroke-width="2.2"/>
+              <circle cx="130" cy="172" r="21.1" fill="none" stroke="#1F4F5E" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <circle cx="130" cy="172" r="11.6" fill="#1D2024"/>
+              <circle cx="135.4" cy="165.9" r="3.4" fill="#F5F3EF"/>
+            </g></g>
+            <g clip-path="url(#ib-left)"><g class="ib-lid">
+              <path d="M74 141 Q130 120 186 141 L186 30 L74 30 Z" fill="#F5F3EF"/>
+              <path d="M74 141 Q130 120 186 141" fill="none" stroke="#1D2024" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M112 133 L109 141 M130 131 L130 140 M148 133 L151 141" fill="none" stroke="#1D2024" stroke-width="1.8" stroke-linecap="round"/>
+            </g></g>
+            <circle class="ib-ln" cx="130" cy="172" r="45"/>
+            <circle class="ib-sk" cx="270" cy="172" r="62"/>
+            <circle class="ib-glass" cx="270" cy="172" r="45"/>
+            <g clip-path="url(#ib-right)"><g class="ib-pupil">
+              <circle cx="270" cy="172" r="29.9" fill="#F5F3EF" stroke="#1D2024" stroke-width="2.2"/>
+              <circle cx="270" cy="172" r="21.1" fill="none" stroke="#1F4F5E" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <circle cx="270" cy="172" r="11.6" fill="#1D2024"/>
+              <circle cx="275.4" cy="165.9" r="3.4" fill="#F5F3EF"/>
+            </g></g>
+            <g clip-path="url(#ib-right)"><g class="ib-lid">
+              <path d="M214 141 Q270 120 326 141 L326 30 L214 30 Z" fill="#F5F3EF"/>
+              <path d="M214 141 Q270 120 326 141" fill="none" stroke="#1D2024" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M252 133 L249 141 M270 131 L270 140 M288 133 L291 141" fill="none" stroke="#1D2024" stroke-width="1.8" stroke-linecap="round"/>
+            </g></g>
+            <circle class="ib-ln" cx="270" cy="172" r="45"/>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="illu-eyebrow" data-i18n="illu-bino-eyebrow">Observer</span>
+          <span class="illu-caption" data-i18n="illu-bino-caption">Voir plus loin que l’écran.</span>
+        </figcaption>
+      </figure>
     </section>
+    </div>
+
+    <p class="stats-lead" data-i18n="stats-lead">Une Product Designer qui fait le lien entre les usages, le produit et le business.</p>
 
     <section class="stats stats-sweep">
       <div class="stat-card">
@@ -75,9 +119,6 @@
         <div class="eyebrow" data-i18n="about-eyebrow">À propos</div>
         <p class="about-text" data-i18n="about-p1">
           Product Designer orienté product management, j'interviens sur tout le cycle de vie produit : compréhension du problème en discovery, conception, jusqu'à l'amélioration continue post-lancement. J'ai eu la chance de collaborer avec des équipes pluridisciplinaires françaises et internationales, et de piloter des projets IA — intégration d'un agent conversationnel, refonte des process design.
-        </p>
-        <p class="about-text" data-i18n="about-p2">
-          Mon leitmotiv : identifier le bon problème, apporter la bonne solution, l'évaluer et l'optimiser.
         </p>
       </div>
       <div>
@@ -101,77 +142,317 @@
       </div>
     </section>
 
-    <section class="featured">
-      <div class="section-head">
-        <h2 data-i18n="key-projects-title">Projets clés</h2>
-        <a href="#" class="link-arrow" data-nav="projets" data-i18n="all-projects-link">Tous les projets →</a>
+    <div class="home-section home-filters">
+      <div class="hero-filters" role="group" aria-labelledby="hero-filter-label">
+        <span class="filter-label" id="hero-filter-label" data-i18n="filter-label">Vous recrutez pour</span>
+        <span class="project-count" data-i18n="filter-total">10 projets</span>
+        <div class="hero-filter-list">
+          <button type="button" class="filter-btn is-active" data-goto="all" data-i18n="filter-all">Tout voir</button>
+          <button type="button" class="filter-btn" data-goto="mobilite" data-i18n="filter-mobility">Mobilité</button>
+          <button type="button" class="filter-btn" data-goto="luxe" data-i18n="filter-luxury">Mode &amp; luxe</button>
+          <button type="button" class="filter-btn" data-goto="tech" data-i18n="filter-tech">Tech &amp; logiciel</button>
+        </div>
       </div>
-      <div class="featured-grid">
-        <a class="project-card" href="agent-ia-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/agent-ia-hero.png" alt="Assistant IA — EBP Open Line" data-placeholder="Assistant IA — EBP Open Line">
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="agentia-tag">IA · Design Leadership</div>
-              <div class="project-date">2025–2026</div>
-            </div>
-            <div class="project-title" data-i18n="agentia-title">Agent conversationnel IA — EBP Open Line</div>
-            <div class="project-blurb" data-i18n="gal-agent-ia-blurb">Recherche utilisateurs et pilotage produit pour l'intégration d'un assistant IA dans la suite EBP Open Line.</div>
-          </div>
-        </a>
-        <a class="project-card" href="hubbix-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/hubbix-hero.png" alt="Hubbix Bâtiment — captures produit" data-placeholder="Hubbix Bâtiment — captures produit">
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag">SaaS · EBP / Cegid</div>
-              <div class="project-date">2022–2025</div>
-            </div>
-            <div class="project-title">EBP Hubbix Bâtiment</div>
-            <div class="project-blurb" data-i18n="feat-hubbix-blurb">Facturation pensée pour les artisans du bâtiment — de la discovery au lancement.</div>
-          </div>
-        </a>
-        <a class="project-card" href="automobile-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/automobile-mobilite.png" alt="Automobile &amp; Mobilité — mobilité connectée et durable" data-placeholder="Automobile &amp; Mobilité">
-          </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="automobile-tag">Automobile · Mobilité</div>
-              <div class="project-date">2026</div>
-            </div>
-            <div class="project-title" data-i18n="automobile-title">Automobile &amp; Mobilité</div>
-            <div class="project-blurb" data-i18n="gal-automobile-blurb">Cockpit numérique HMI pour véhicule électrique — écran conducteur et écran central.</div>
-          </div>
-        </a>
+    </div>
+
+    <section class="home-section" id="methode">
+      <div class="eyebrow" data-i18n="method-eyebrow">Méthode</div>
+      <figure class="illu illu-eye">
+        <svg viewBox="40 0 320 250" role="img" aria-label="Œil dessiné au trait qui cligne et regarde à gauche puis à droite" data-i18n="illu-eye-label" data-i18n-attr="aria-label">
+          <clipPath id="ie-clip"><path d="M80 130 Q200 40 320 130 Q200 210 80 130 Z"/></clipPath>
+          <g clip-path="url(#ie-clip)">
+            <g class="ie-look">
+              <circle cx="200" cy="128" r="44" fill="#F5F3EF" stroke="#1D2024" stroke-width="2.2"/>
+              <circle cx="200" cy="128" r="31" fill="none" stroke="#1F4F5E" stroke-width="1.3" stroke-dasharray="3 4"/>
+              <circle cx="200" cy="128" r="17" fill="#1D2024"/>
+              <circle cx="208" cy="119" r="5" fill="#F5F3EF"/>
+            </g>
+          </g>
+          <g clip-path="url(#ie-clip)">
+            <g class="ie-lid">
+              <path d="M84 129 Q200 84 316 129 L340 129 L340 -40 L60 -40 L60 129 Z" fill="#F5F3EF"/>
+              <g class="ie-ink" style="--d:.3s"><path style="--L:237.7" d="M84 129 Q200 84 316 129"/></g>
+            </g>
+          </g>
+          <g class="ie-ink ie-outline"><path style="--L:260.9" d="M80 130 Q200 40 320 130"/><path style="--L:256.7" d="M80 130 Q200 210 320 130"/></g>
+          <g class="ie-lash"><g class="ie-ink" style="--d:.6s"><path style="--L:26.5" d="M113.6 108.3 Q107.8 97.6 96 88.7"/><path style="--L:28.5" d="M140 96.2 Q135.2 83.3 124.2 72.8"/><path style="--L:29.5" d="M166.4 88.5 Q163.3 74 153.8 62.1"/><path style="--L:29.5" d="M192.8 85.2 Q192.1 69.8 184.5 57.2"/><path style="--L:29.7" d="M219.2 86.2 Q221 71 229.5 58.7"/><path style="--L:29.3" d="M245.6 91.5 Q249.6 77.6 259.8 66.2"/><path style="--L:27.7" d="M272 101.2 Q277.4 89.2 288.8 79.4"/><path style="--L:25.6" d="M296 113.8 Q302 103.9 313.9 95.7"/></g></g>
+          <path class="ie-guide" d="M60 26 L340 26 L340 224 L60 224 Z"/>
+          <g fill="#FFFFFF" stroke="#1F4F5E" stroke-width="1.3"><rect x="56" y="22" width="8" height="8"/><rect x="336" y="22" width="8" height="8"/><rect x="56" y="220" width="8" height="8"/><rect x="336" y="220" width="8" height="8"/></g>
+        </svg>
+        <figcaption>
+          <span class="illu-eyebrow" data-i18n="illu-eye-eyebrow">Observer</span>
+          <span class="illu-caption" data-i18n="illu-eye-caption">Le regard, avant le design.</span>
+        </figcaption>
+      </figure>
+      <p class="method-quote" data-i18n="method-quote">« Identifier le bon problème, apporter la bonne solution, l'évaluer et l'optimiser. »</p>
+      <ol class="method-steps">
+        <li>
+          <h3 data-i18n="method-s1-title">Identifier</h3>
+          <p data-i18n="method-s1-text">Discovery, interviews utilisateurs et analyse des données d'usage.</p>
+        </li>
+        <li>
+          <h3 data-i18n="method-s2-title">Concevoir</h3>
+          <p data-i18n="method-s2-text">Wireframes et prototypes, en cohérence avec le design system.</p>
+        </li>
+        <li>
+          <h3 data-i18n="method-s3-title">Évaluer</h3>
+          <p data-i18n="method-s3-text">Tests utilisateurs et programme Early Adopter avant le lancement.</p>
+        </li>
+        <li>
+          <h3 data-i18n="method-s4-title">Optimiser</h3>
+          <p data-i18n="method-s4-text">Amélioration continue après le lancement, à partir des usages observés.</p>
+        </li>
+      </ol>
+    </section>
+
+
+    <section class="home-section skills-cards">
+      <ul>
+        <li>
+          <span class="skills-card-tag" data-i18n="sk1-tag">Discovery</span>
+          <h3 data-i18n="sk1-title">Recherche utilisateur</h3>
+          <p data-i18n="sk1-text">Entretiens, enquêtes, tests et synthèse pour cadrer le bon problème.</p>
+        </li>
+        <li>
+          <span class="skills-card-tag" data-i18n="sk2-tag">Stratégie</span>
+          <h3 data-i18n="sk2-title">Vision produit</h3>
+          <p data-i18n="sk2-text">Traduire un objectif business en parcours, priorités et feuille de route.</p>
+        </li>
+        <li>
+          <span class="skills-card-tag" data-i18n="sk3-tag">Conception</span>
+          <h3 data-i18n="sk3-title">UX, UI et prototypage</h3>
+          <p data-i18n="sk3-text">Des flux complexes aux interfaces détaillées, prototypes Figma testables.</p>
+        </li>
+        <li>
+          <span class="skills-card-tag" data-i18n="sk4-tag">Système</span>
+          <h3 data-i18n="sk4-title">Design system</h3>
+          <p data-i18n="sk4-text">Composants, états et règles, avec un modèle de contribution partagé.</p>
+        </li>
+        <li>
+          <span class="skills-card-tag" data-i18n="sk5-tag">Collaboration</span>
+          <h3 data-i18n="sk5-title">Facilitation</h3>
+          <p data-i18n="sk5-text">Ateliers et arbitrages avec PM, développeurs et équipes métier.</p>
+        </li>
+        <li>
+          <span class="skills-card-tag" data-i18n="sk6-tag">Innovation</span>
+          <h3 data-i18n="sk6-title">IA et nouveaux usages</h3>
+          <p data-i18n="sk6-text">Assistant conversationnel, finance embarquée, IHM de véhicule.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="home-section" id="atelier">
+      <div class="eyebrow" data-i18n="offscreen-eyebrow">Hors écran</div>
+      <div class="pill-row">
+        <div class="pill pill-outline" data-i18n="offscreen-couture">Couture</div>
+        <div class="pill pill-outline" data-i18n="offscreen-peinture">Peinture</div>
+        <div class="pill pill-outline" data-i18n="offscreen-musees">Musées</div>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div class="footer-links">
-          <span data-i18n="footer-copyright">© Edwine Mathieu — Product Designer</span>
-          <a href="tel:+33760206796">+33 7 60 20 67 96</a>
-        </div>
-        <div class="footer-links">
-          <a href="https://linkedin.com/in/edwine-mathieu-ux-ui-designer" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://behance.net/edmat" target="_blank" rel="noopener">Behance</a>
-          <a href="mailto:edwmathieu@gmail.com" data-i18n="footer-email">Email</a>
-        </div>
-      </div>
-    </footer>
+    <div class="hero-band">
+    <section class="journey" aria-label="Carnet d’exploration : café, Mondial de l’Auto, musée, funiculaire, restaurant du monde, boutique, métro, nature" data-i18n="journey-label" data-i18n-attr="aria-label">
+      <svg viewBox="0 -48 1386 550"><path d="M0 250 C16.7 243.7 55.0 205.0 100 212 C145.0 219.0 213.3 292.0 270 292 C326.7 292.0 383.3 212.0 440 212 C496.7 212.0 553.3 292.0 610 292 C666.7 292.0 723.3 212.0 780 212 C836.7 212.0 893.3 292.0 950 292 C1006.7 292.0 1075.7 219.0 1120 212 C1176.7 212.0 1233.3 292.0 1290 292.0 C1340.0 292.0 1370.0 257.0 1386 250" fill="none" stroke="rgb(168, 101, 63)" stroke-width="2.5px" stroke-dasharray="2px, 9px" stroke-linecap="round"/>
+<text class="j-title" data-i18n="journey-cafe" x="100" y="-22" text-anchor="middle">CAFÉ</text>
+<text class="j-sub" data-i18n="journey-cafe-sub" x="100" y="6" text-anchor="middle">Observer les usages</text>
+<text class="j-sub" data-i18n="journey-cafe-sub2" x="100" y="30" text-anchor="middle">en immersion</text>
+<a class="j-link" href="hubbix-case-study.html" aria-label="Café — Usages : étude de cas EBP Hubbix Bâtiment" data-i18n="jl-cafe" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 20, 70)" style="--d: 0.30s;">
+<rect class="j-hit" x="-4" y="-130" width="170" height="270"/>
+<g><path d="M44 62 Q80 54 116 62 Q80 70 44 62" style="--L: 145.2;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="145.2px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M80 66 L80 102" style="--L: 36.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="36px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M64 105 Q80 98 96 105" style="--L: 33.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="33px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 49 L71 58 L85 58 L88 49 Z" style="--L: 53.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="53px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M88 51 Q96 52 87 56" style="--L: 10.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="10.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M63 59 Q78 63 93 59" style="--L: 30.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="30.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M128 106 L125 74 Q121 42 136 37 Q151 38 148 60 L143 106" style="--L: 150.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="150px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M117 74 L149 74" style="--L: 32.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="32px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M73 44 Q70 39 73 34 Q76 29 73 24" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M81 44 Q78 39 81 34 Q84 29 81 24" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
+<rect class="j-frame" x="-2" y="14" width="164" height="104"/>
+<path class="j-handle" d="M-6 10h8v8h-8z M158 10h8v8h-8z M-6 114h8v8h-8z M158 114h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="-8" width="50" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-cafe" x="23" y="5" text-anchor="middle">Café</text>
+<rect class="j-tag j-tag-accent" x="92" y="121" width="66" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-cafe-verb" x="125" y="134" text-anchor="middle">Observer</text>
+<path class="j-cursor" d="M162 118 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="174" y="130" width="56" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-cafe" x="202" y="143" text-anchor="middle">Usages</text>
+</g>
+</g>
+</a>
+
+<text class="j-title" data-i18n="journey-museum" x="440" y="-22" text-anchor="middle">MUSÉE</text>
+<text class="j-sub" data-i18n="journey-museum-sub" x="440" y="6" text-anchor="middle">S’inspirer des œuvres</text>
+<text class="j-sub" data-i18n="journey-museum-sub2" x="440" y="30" text-anchor="middle">de l’état de l’art</text>
+<text class="j-sub" data-i18n="journey-museum-sub3" x="440" y="54" text-anchor="middle">et générer des idées</text>
+<a class="j-link" href="cegid-case-study.html" aria-label="Musée — Inspiration : étude de cas Cegid" data-i18n="jl-museum" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 360, 68)" style="--d: 1.00s;">
+<rect class="j-hit" x="-4" y="-128" width="170" height="268"/>
+<g><path d="M36 100 L80 30 L124 100 Z" style="--L: 253.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="253.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M58 65 L102 65" style="--L: 44.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="44px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M47 83 L113 83" style="--L: 66.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="66px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M80 30 L66 100" style="--L: 71.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="71.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M80 30 L94 100" style="--L: 71.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="71.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M14 100 L146 100" style="--L: 132.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="132px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M80 14 L80 112" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M22 30 L138 30" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
+<rect class="j-frame" x="-2" y="14" width="164" height="104"/>
+<path class="j-handle" d="M-6 10h8v8h-8z M158 10h8v8h-8z M-6 114h8v8h-8z M158 114h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="-8" width="60" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-museum" x="28" y="5" text-anchor="middle">Musée</text>
+<rect class="j-tag j-tag-accent" x="92" y="121" width="86" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-museum-verb" x="135" y="134" text-anchor="middle">S’inspirer</text>
+<path class="j-cursor" d="M162 118 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="174" y="130" width="78" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-museum" x="213" y="143" text-anchor="middle">Inspiration</text>
+</g>
+</g>
+</a>
+
+<text class="j-title" data-i18n="journey-food" x="780" y="-22" text-anchor="middle">RESTAURANT DU MONDE</text>
+<text class="j-sub" data-i18n="journey-food-sub" x="780" y="6" text-anchor="middle">Goûter d’autres cultures</text>
+<a class="j-link" href="cep-case-study.html" aria-label="Restaurant du monde — Diversité : étude de cas CEP Paritaire" data-i18n="jl-food" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 700, 70)" style="--d: 1.70s;">
+<rect class="j-hit" x="-4" y="-130" width="170" height="270"/>
+<g><path d="M40 64 L120 64" style="--L: 80.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="80px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M42 64 Q80 108 118 64" style="--L: 90.6;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="90.6px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 96 L92 96" style="--L: 24.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="24px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M96 26 L122 60" style="--L: 42.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="42.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M107 22 L130 56" style="--L: 41.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="41px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M12 108 Q50 98 92 108 Q50 117 12 108" style="--L: 161.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="161.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M28 104 L34 110" style="--L: 8.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="8.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M44 103 L50 109" style="--L: 8.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="8.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M60 103 L66 109" style="--L: 8.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="8.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M68 56 Q64 48 68 40" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M82 56 Q78 48 82 40" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g>
+<g class="j-note">
+<path class="j-leader" d="M96 80 C132 78 136 30 168 28"/><path class="j-leader" d="M118 48 C140 48 148 64 168 64"/>
+<circle class="j-dot" cx="96" cy="80" r="3"/><circle class="j-dot" cx="118" cy="48" r="3"/>
+<text class="j-annot" data-i18n="journey-bowl" x="174" y="33">le bol</text>
+<text class="j-annot" data-i18n="journey-chopsticks" x="174" y="69">baguettes</text>
+</g>
+<g class="j-sel">
+<rect class="j-frame" x="-2" y="14" width="164" height="104"/>
+<path class="j-handle" d="M-6 10h8v8h-8z M158 10h8v8h-8z M-6 114h8v8h-8z M158 114h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="-8" width="132" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-food" x="64" y="5" text-anchor="middle">Restaurant du monde</text>
+<rect class="j-tag j-tag-accent" x="92" y="121" width="60" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-food-verb" x="122" y="134" text-anchor="middle">Goûter</text>
+<path class="j-cursor" d="M162 118 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="174" y="130" width="66" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-food" x="207" y="143" text-anchor="middle">Diversité</text>
+</g>
+</g>
+</a>
+<text class="j-title" data-i18n="journey-metro" x="1120" y="-22" text-anchor="middle">MÉTRO</text>
+<text class="j-sub" data-i18n="journey-metro-sub" x="1120" y="6" text-anchor="middle">Se déplacer en ville</text>
+<a class="j-link" href="finance-case-study.html" aria-label="Métro — Parcours : étude de cas Finance embarquée" data-i18n="jl-metro" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 1040, 70)" style="--d: 2.40s;">
+<rect class="j-hit" x="-4" y="-130" width="170" height="270"/>
+<g><path d="M50 108 L50 52 Q50 24 66 19" style="--L: 95.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="95.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M110 108 L110 52 Q110 24 94 19" style="--L: 95.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="95.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M66 16 Q73 20 71 29 Q67 34 63 30 Q60 22 66 16" style="--L: 39.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="39.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M94 16 Q87 20 89 29 Q93 34 97 30 Q100 22 94 16" style="--L: 39.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="39.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M57 36 L103 36 L103 45 L57 45 Z" style="--L: 110.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="110px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M28 70 L50 70" style="--L: 22.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M110 70 L132 70" style="--L: 22.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M32 70 L32 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M38 70 L38 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M44 70 L44 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M116 70 L116 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M122 70 L122 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M128 70 L128 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M58 108 L58 100 L102 100 L102 108" style="--L: 60.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="60px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M64 100 L64 92 L96 92 L96 100" style="--L: 48.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="48px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M16 108 L144 108" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M63 40.5 L97 40.5" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
+<rect class="j-frame" x="-2" y="14" width="164" height="104"/>
+<path class="j-handle" d="M-6 10h8v8h-8z M158 10h8v8h-8z M-6 114h8v8h-8z M158 114h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="-8" width="54" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-metro" x="25" y="5" text-anchor="middle">Métro</text>
+<rect class="j-tag j-tag-accent" x="92" y="121" width="78" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-metro-verb" x="131" y="134" text-anchor="middle">Circuler</text>
+<path class="j-cursor" d="M-14 118 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="-78" y="130" width="64" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-metro" x="-46" y="143" text-anchor="middle">Parcours</text>
+</g>
+</g>
+</a>
+
+<text class="j-sub" data-i18n="journey-problem" x="176" y="392" text-anchor="end">Le problème :</text>
+<text class="j-sub" data-i18n="journey-problem2" x="176" y="418" text-anchor="end">Où allons-nous ?</text>
+<a class="j-link" href="automobile-case-study.html" aria-label="Mondial de l’Auto — Automobile : étude de cas Automobile & Mobilité" data-i18n="jl-motorshow" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 190, 340)" style="--d: 0.65s;">
+<rect class="j-hit" x="-4" y="-28" width="170" height="180"/>
+<g transform="translate(160 0) scale(-1 1)"><path d="M12 86 Q18 72 46 68 Q72 52 102 54 Q132 58 148 74 Q150 82 146 86 Z" style="--L: 296.6;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="296.6px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M58 66 Q80 56 104 60 L112 68" style="--L: 58.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="58.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M33 88 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" style="--L: 69.1;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="69.1px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M109 88 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0" style="--L: 69.1;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="69.1px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M136 70 L147 74" style="--L: 11.7;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="11.7px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M80 2 L34 104" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M80 2 L126 104" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M10 104 Q80 112 150 104" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g>
+<g class="j-sel">
+<rect class="j-frame" x="-2" y="-4" width="164" height="124"/>
+<path class="j-handle" d="M-6 -8h8v8h-8z M158 -8h8v8h-8z M-6 116h8v8h-8z M158 116h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="-28" width="128" height="20" rx="3"/>
+<text class="j-tag-text" data-i18n="journey-motorshow" x="62" y="-14" text-anchor="middle">Mondial de l’Auto</text>
+<rect class="j-tag j-tag-accent" x="44" y="127" width="72" height="20" rx="3"/>
+<text class="j-tag-text" data-i18n="journey-anticipate" x="80" y="141" text-anchor="middle">Anticiper</text>
+<path class="j-cursor" d="M162 120 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="174" y="132" width="74" height="20" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-motorshow" x="211" y="146" text-anchor="middle">Automobile</text>
+</g>
+</g>
+</a>
+<a class="j-link" href="citymoov-case-study.html" aria-label="Funiculaire — Mobilité : étude de cas City Moov" data-i18n="jl-funicular" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 530, 310)" style="--d: 1.35s;">
+<rect class="j-hit" x="-4" y="-6" width="170" height="196"/>
+<g><path d="M8 114 L152 38" style="--L: 162.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="162.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M116 26 L140 26 L140 32 L116 32 Z" style="--L: 60.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="60px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M120 26 Q128 8 136 26" style="--L: 25.2;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="25.2px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M128 12 L128 5" style="--L: 7.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="7px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M125.5 8 L130.5 8" style="--L: 5.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/>
+<g transform="matrix(0.884581, -0.466387, 0.466387, 0.884581, -22.0144, 45.044)"><path d="M54 54 L106 54 L106 80 L54 80 Z" style="--L: 156.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="156px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M60 59 L74 59 L74 70 L60 70 Z" style="--L: 50.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="50px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M80 59 L94 59 L94 70 L80 70 Z" style="--L: 50.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="50px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M60.5 84 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0" style="--L: 22.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M92.5 84 a3.5 3.5 0 1 0 7.0 0 a3.5 3.5 0 1 0 -7.0 0" style="--L: 22.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g></g>
+<g><path d="M8 124 L152 48" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
+<rect class="j-frame" x="-2" y="0" width="164" height="128"/>
+<path class="j-handle" d="M-6 -4h8v8h-8z M158 -4h8v8h-8z M-6 124h8v8h-8z M158 124h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="4" width="84" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-funicular" x="40" y="17" text-anchor="middle">Funiculaire</text>
+<rect class="j-tag j-tag-accent" x="50" y="104" width="108" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-funicular-verb" x="104" y="117" text-anchor="middle">Prendre du recul</text>
+<path class="j-cursor" d="M162 128 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="174" y="140" width="62" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-funicular" x="205" y="153" text-anchor="middle">Mobilité</text>
+</g>
+</g>
+</a>
+
+<text class="j-title" data-i18n="journey-funicular" x="610" y="460" text-anchor="middle">FUNICULAIRE</text>
+<text class="j-sub" data-i18n="journey-funicular-sub" x="610" y="488" text-anchor="middle">Prendre de la hauteur</text>
+<a class="j-link" href="hermes-case-study.html" aria-label="Boutique — Luxe : étude de cas Hermès" data-i18n="jl-shop" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 870, 310)" style="--d: 2.05s;">
+<rect class="j-hit" x="-4" y="-6" width="170" height="196"/>
+<g><path d="M24 30 L136 30" style="--L: 112.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="112px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 30 L26 108" style="--L: 78.1;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="78.1px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M130 30 L134 108" style="--L: 78.1;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="78.1px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M16 108 L40 108" style="--L: 24.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="24px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M120 108 L144 108" style="--L: 24.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="24px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M60 30 Q57 34 60 37" style="--L: 7.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="7.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M46 44 L60 37 L74 44" style="--L: 31.3;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="31.3px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M49 44 L42 92 Q60 98 78 92 L71 44" style="--L: 133.7;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="133.7px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M50 60 L70 60" style="--L: 20.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="20px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M102 30 Q99 34 102 37" style="--L: 7.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="7.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M88 44 L102 37 L116 44" style="--L: 31.3;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="31.3px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M90 44 L86 100 L118 100 L114 44" style="--L: 144.3;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="144.3px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M102 40 L96 62" style="--L: 22.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M102 40 L108 62" style="--L: 22.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M100.4 72 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0" style="--L: 10.1;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="10.1px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M100.4 82 a1.6 1.6 0 1 0 3.2 0 a1.6 1.6 0 1 0 -3.2 0" style="--L: 10.1;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="10.1px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M38 40 L82 40 L82 100 L38 100 Z" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
+<rect class="j-frame" x="-2" y="18" width="164" height="100"/>
+<path class="j-handle" d="M-6 14h8v8h-8z M158 14h8v8h-8z M-6 114h8v8h-8z M158 114h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="-4" width="68" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-shop" x="32" y="9" text-anchor="middle">Boutique</text>
+<rect class="j-tag j-tag-accent" x="98" y="-4" width="64" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-shop-verb" x="130" y="9" text-anchor="middle">Toucher</text>
+<path class="j-cursor" d="M162 118 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="174" y="130" width="52" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-shop" x="200" y="143" text-anchor="middle">Luxe</text>
+</g>
+</g>
+</a>
+
+<text class="j-title" data-i18n="journey-shop" x="950" y="460" text-anchor="middle">BOUTIQUE</text>
+<text class="j-sub" data-i18n="journey-shop-sub" x="950" y="488" text-anchor="middle">Toucher la matière</text>
+<text class="j-title" data-i18n="journey-nature" x="1290" y="460" text-anchor="middle">NATURE</text>
+<text class="j-sub" data-i18n="journey-nature-sub" x="1290" y="488" text-anchor="middle">Écouter le vivant</text>
+<a class="j-link" href="citymoov-case-study.html" aria-label="Nature — Écologie : étude de cas City Moov" data-i18n="jl-nature" data-i18n-attr="aria-label">
+<g class="j-spot" transform="matrix(1, 0, 0, 1, 1210, 310)" style="--d: 2.75s;">
+<rect class="j-hit" x="-4" y="-6" width="170" height="196"/>
+<g><path d="M46 74 C28 72 28 48 46 46 C46 26 76 18 86 36 C106 32 116 56 100 66 C104 80 84 86 74 76 C66 86 48 86 46 74 Z" style="--L: 217.7;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="217.7px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 105 L68 66" style="--L: 39;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="39px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 86 L57 74" style="--L: 16.3;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="16.3px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 78 L81 65" style="--L: 18.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="18.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M123 40 L108 68 L116 68 L103 94 L143 94 L130 68 L138 68 Z" style="--L: 177.7;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="177.7px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M123 94 L123 106" style="--L: 12;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="12px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 106 L30 90" style="--L: 16;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="16px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 96 Q17 96 15 85 Q28 83 30 96" style="--L: 42;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="42px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 91 Q41 91 45 80 Q32 78 30 91" style="--L: 41.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="41.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M12 108 Q80 100 148 108" style="--L: 136.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="136.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M126 20 a10 10 0 1 0 20 0 a10 10 0 1 0 -20 0" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M8 115 Q80 107 152 115" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
+<rect class="j-frame" x="-2" y="10" width="164" height="108"/>
+<path class="j-handle" d="M-6 6h8v8h-8z M158 6h8v8h-8z M-6 114h8v8h-8z M158 114h8v8h-8z"/>
+<rect class="j-tag j-tag-petrol" x="-2" y="-12" width="62" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-nature" x="29" y="1" text-anchor="middle">Nature</text>
+<rect class="j-tag j-tag-accent" x="92" y="-12" width="70" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-nature-verb" x="127" y="1" text-anchor="middle">Respirer</text>
+<path class="j-cursor" d="M-14 118 l5 16 l3 -7 l7 -2 z"/>
+<rect class="j-tag j-tag-accent" x="-76" y="130" width="62" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-nature" x="-45" y="143" text-anchor="middle">Écologie</text>
+</g></g>
+</a>
+<circle cx="100" cy="212" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<circle cx="270" cy="292" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<circle cx="440" cy="212" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<circle cx="610" cy="292" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<circle cx="780" cy="212" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<circle cx="950" cy="292" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<circle cx="1120" cy="212" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<circle cx="1290" cy="292" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
+<g class="journey-walker" style="offset-path: path(&quot;M 0 250 C 16.7 243.7 55 205 100 212 C 145 219 213.3 292 270 292 C 326.7 292 383.3 212 440 212 C 496.7 212 553.3 292 610 292 C 666.7 292 723.3 212 780 212 C 836.7 212 893.3 292 950 292 C 1006.7 292 1075.7 219 1120 212 C 1176.7 212 1233.3 292 1290 292 C 1340 292 1370 257 1386 250&quot;);">
+<g>
+<circle r="22" fill="rgba(168, 101, 63, 0.18)" stroke="none"/><path d="M15 0 L-10 11 L-5 0 L-10 -11 Z" fill="rgb(29, 32, 36)" stroke="#FAF9F6" stroke-width="2px" stroke-linejoin="round"/></g></g>
+      </svg>
+    </section>
+    </div>
+
   </section>
 
   <!-- ===== CV ===== -->
   <section id="view-cv" class="view" data-view-panel="cv">
     <div class="page-narrow">
-      <div class="cv-hero-name">Edwine Mathieu — Product Designer Senior</div>
-      <h1 class="page-title cv-page-title" data-i18n="cv-title">Parcours</h1>
-      <p class="page-intro" data-i18n="cv-intro">
-        Product Designer orienté product management avec 6 ans d'expérience sur l'ensemble du cycle de vie produit — discovery, conception, amélioration continue — au service de la roadmap produit et des objectifs business.
-      </p>
+      <div class="cv-head">
+        <div>
+          <div class="cv-hero-name">Edwine Mathieu <span class="cv-hero-role">Product Designer Senior</span></div>
+          <h1 class="page-title cv-page-title" data-i18n="cv-title">Parcours</h1>
+          <p class="page-intro" data-i18n="cv-intro">
+            Product Designer orienté product management avec 6 ans d'expérience sur l'ensemble du cycle de vie produit — discovery, conception, amélioration continue — au service de la roadmap produit et des objectifs business.
+          </p>
+        </div>
+        <div class="hero-portrait cv-portrait">
+          <img class="photo" src="images/profil-edwine.jpg" alt="Photo de profil d'Edwine Mathieu" data-placeholder="Photo de profil">
+        </div>
+      </div>
 
       <div class="eyebrow" style="margin-bottom:24px" data-i18n="cv-experience-eyebrow">Expérience professionnelle</div>
       <div class="experience-list">
@@ -272,157 +553,157 @@
         </div>
       </div>
 
-      <div class="project-modal-footer">
-        <div class="footer-links">
-          <a href="mailto:edwmathieu@gmail.com">edwmathieu@gmail.com</a>
-          <a href="tel:+33760206796">+33 7 60 20 67 96</a>
-        </div>
-        <div class="footer-links">
-          <a href="https://linkedin.com/in/edwine-mathieu-ux-ui-designer" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://behance.net/edmat" target="_blank" rel="noopener">Behance</a>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- ===== PROJETS ===== -->
   <section id="view-projets" class="view" data-view-panel="projets">
     <div class="page-wide">
-      <h1 class="page-title" data-i18n="projets-title">Projets</h1>
-      <p class="page-intro" data-i18n="projets-intro">
-        Études de cas produit, du SaaS de facturation à l'intégration d'agents IA, ainsi que quelques projets freelance et explorations personnelles.
-      </p>
+      <header class="projects-head">
+        <h1 class="page-title" data-i18n="projets-title">Projets <em>sans couture.</em></h1>
+        <div class="projects-aside">
+          <figure class="illu illu-frame">
+            <svg viewBox="30 20 560 400" role="img" aria-label="Conception d’une frame dans Figma : la frame est tracée, la maquette se dessine, un bouton est sélectionné" data-i18n="illu-frame-label" data-i18n-attr="aria-label">
+              <text class="if-label" x="80" y="62" font-size="12.5" fill="#5D6168" data-i18n="illu-frame-name"># Accueil — Desktop</text>
+              <rect class="if-fill" x="80" y="70" width="440" height="300" fill="#FFFFFF" stroke="#DEDAD3" stroke-width="1"/>
+              <rect class="if-frame" x="80" y="70" width="440" height="300" fill="none" stroke="#1F4F5E" stroke-width="1.6"/>
+              <g class="if-dim"><rect x="452" y="380" width="68" height="20" rx="4" fill="#1F4F5E"/><text x="486" y="394" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF">1440 × 900</text></g>
+              <g class="if-draw if-e1"><path style="--L:836" d="M100 86 L500 86 L500 104 L100 104 Z"/><path style="--L:25.1" d="M110 95 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0"/><path style="--L:16" d="M430 95 L446 95"/><path style="--L:16" d="M456 95 L472 95"/><path style="--L:10" d="M482 95 L492 95"/></g>
+              <g class="if-draw if-e2"><path style="--L:220" d="M100 134 L320 134"/><path style="--L:162" d="M100 154 L262 154"/></g>
+              <g class="if-draw if-e3"><path style="--L:240" d="M100 184 L340 184"/><path style="--L:226" d="M100 198 L326 198"/><path style="--L:170" d="M100 212 L270 212"/></g>
+              <g class="if-draw if-e4"><path style="--L:258.8" d="M117 236 L193 236 A17 17 0 0 1 193 270 L117 270 A17 17 0 0 1 117 236 Z"/><path style="--L:42" d="M134 253 L176 253"/></g>
+              <g class="if-draw if-e5"><path style="--L:258.8" d="M239 236 L315 236 A17 17 0 0 1 315 270 L239 270 A17 17 0 0 1 239 236 Z"/></g>
+              <g class="if-draw if-e6"><path style="--L:576" d="M362 124 L500 124 L500 274 L362 274 Z"/><path style="--L:203.8" d="M362 124 L500 274"/><path style="--L:203.8" d="M500 124 L362 274"/></g>
+              <g class="if-draw if-e7"><path style="--L:352" d="M100 296 L220 296 L220 352 L100 352 Z"/><path style="--L:352" d="M240 296 L360 296 L360 352 L240 352 Z"/><path style="--L:352" d="M380 296 L500 296 L500 352 L380 352 Z"/></g>
+              <g class="if-space"><path d="M86 160 L86 178 M81 160 L91 160 M81 178 L91 178" stroke="#A8653F" stroke-width="1.5" fill="none"/><rect x="56" y="160" width="24" height="18" rx="4" fill="#A8653F"/><text x="68" y="173" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">24</text></g>
+              <g class="if-selbtn">
+                <rect x="96" y="232" width="118" height="42" fill="none" stroke="#1F4F5E" stroke-width="1.5"/>
+                <g fill="#FFFFFF" stroke="#1F4F5E" stroke-width="1.4"><rect x="92" y="228" width="8" height="8"/><rect x="210" y="228" width="8" height="8"/><rect x="92" y="270" width="8" height="8"/><rect x="210" y="270" width="8" height="8"/></g>
+                <rect x="99" y="282" width="112" height="20" rx="4" fill="#1F4F5E"/>
+                <text x="155" y="296" text-anchor="middle" font-size="11.5" font-weight="600" fill="#FFFFFF" data-i18n="illu-frame-button">Bouton · 110 × 34</text>
+              </g>
+              <circle class="if-click" cx="170" cy="262" r="12" fill="none" stroke="#A8653F" stroke-width="2"/>
+              <g class="if-cur"><path d="M0 0 L0 20 L5.5 15 L9.5 24 L13 22.5 L9 13.5 L16 13.5 Z" fill="#1D2024" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/><rect x="14" y="22" width="61" height="24" rx="6" fill="#A8653F"/><text x="45" y="38.5" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFFFF">Edwine</text></g>
+            </svg>
+            <figcaption>
+              <span class="illu-eyebrow" data-i18n="illu-frame-eyebrow">Concevoir</span>
+              <span class="illu-caption" data-i18n="illu-frame-caption">Du croquis à la frame.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
 
-      <div class="project-gallery">
-        <a class="project-card" href="agent-ia-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/agent-ia-hero.png" alt="Assistant IA — EBP Open Line" data-placeholder="Assistant IA — EBP Open Line">
+      <div class="project-filters" role="group" aria-labelledby="filter-label">
+        <span class="filter-label" id="filter-label" data-i18n="filter-label">Vous recrutez pour</span>
+        <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filter-all">Tout voir</button>
+        <button type="button" class="filter-btn" data-filter="mobilite" aria-pressed="false" data-i18n="filter-mobility">Mobilité</button>
+        <button type="button" class="filter-btn" data-filter="luxe" aria-pressed="false" data-i18n="filter-luxury">Mode &amp; luxe</button>
+        <button type="button" class="filter-btn" data-filter="tech" aria-pressed="false" data-i18n="filter-tech">Tech &amp; logiciel</button>
+        <span class="project-count" id="project-count" aria-live="polite">10 projets</span>
+      </div>
+
+      <p class="page-intro projects-intro" data-i18n="projets-intro">Dix projets, du SaaS métier à l'IA, de la mobilité au luxe. Chaque titre ouvre son étude de cas.</p>
+
+      <div class="project-list">
+        <a class="project-row" href="agent-ia-case-study.html" data-sector="tech">
+          <span class="project-num" aria-hidden="true">01</span>
+          <div class="project-main">
+            <h2 class="project-name" data-i18n="pr-agent-title">Assistant IA EBP</h2>
+            <p class="project-desc" data-i18n="pr-agent-desc">Recherche utilisateurs et pilotage produit pour intégrer un assistant IA dans la suite EBP Open Line.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="agentia-tag">IA · Design Leadership</div>
-              <div class="project-date">2025–2026</div>
-            </div>
-            <div class="project-title" data-i18n="agentia-title">Agent conversationnel IA — EBP Open Line</div>
-            <div class="project-blurb" data-i18n="gal-agent-ia-blurb">Recherche utilisateurs et pilotage produit pour l'intégration d'un assistant IA dans la suite EBP Open Line.</div>
-          </div>
+          <div class="project-cat" data-i18n="pr-agent-cat">Logiciel · IA</div>
+          <div class="project-year">2025–26</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="hubbix-case-study.html">
-          <div class="project-thumb">
-            <img class="photo photo-align-top-left" src="images/hubbix-hero.png" alt="Hubbix Bâtiment — captures produit" data-placeholder="Hubbix Bâtiment — captures produit">
+        <a class="project-row" href="automobile-case-study.html" data-sector="mobilite">
+          <span class="project-num" aria-hidden="true">02</span>
+          <div class="project-main">
+            <h2 class="project-name" data-i18n="automobile-title">Automobile &amp; Mobilité</h2>
+            <p class="project-desc" data-i18n="pr-auto-desc">Cockpit numérique pour véhicule électrique, pensé pour une conduite plus sereine.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag">SaaS · EBP / Cegid</div>
-              <div class="project-date">2022–2025</div>
-            </div>
-            <div class="project-title">EBP Hubbix Bâtiment</div>
-            <div class="project-blurb" data-i18n="feat-hubbix-blurb">Facturation pensée pour les artisans du bâtiment — de la discovery au lancement.</div>
-          </div>
+          <div class="project-cat" data-i18n="pr-auto-cat">Mobilité · IHM</div>
+          <div class="project-year">2026</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="openline-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/openline-hero.png" alt="EBP Open Line — rapprochement factures / dépenses assisté par IA" data-placeholder="EBP Open Line">
+        <a class="project-row" href="citymoov-case-study.html" data-sector="mobilite">
+          <span class="project-num" aria-hidden="true">03</span>
+          <div class="project-main">
+            <h2 class="project-name">City Moov</h2>
+            <p class="project-desc" data-i18n="pr-citymoov-desc">Prototype de mobilité partagée pensé pour la transition écologique et l'accessibilité.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="openline-tag">SaaS historique · EBP</div>
-              <div class="project-date" data-i18n="openline-date">2022–Présent</div>
-            </div>
-            <div class="project-title">EBP Open Line</div>
-            <div class="project-blurb" data-i18n="openline-blurb">Faire évoluer l'expérience d'un logiciel historique sans pouvoir le refondre.</div>
-          </div>
+          <div class="project-cat" data-i18n="pr-citymoov-cat">Mobilité · MaaS</div>
+          <div class="project-year">2025</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="automobile-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/automobile-mobilite.png" alt="Automobile &amp; Mobilité — mobilité connectée et durable" data-placeholder="Automobile &amp; Mobilité">
+        <a class="project-row" href="hubbix-case-study.html" data-sector="tech">
+          <span class="project-num" aria-hidden="true">04</span>
+          <div class="project-main">
+            <h2 class="project-name">EBP Hubbix Bâtiment</h2>
+            <p class="project-desc" data-i18n="pr-hubbix-desc">Un logiciel de facturation pensé pour les artisans, de la discovery à l'amélioration continue.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="automobile-tag">Automobile · Mobilité</div>
-              <div class="project-date">2026</div>
-            </div>
-            <div class="project-title" data-i18n="automobile-title">Automobile &amp; Mobilité</div>
-            <div class="project-blurb" data-i18n="gal-automobile-blurb">Cockpit numérique HMI pour véhicule électrique — écran conducteur et écran central.</div>
-          </div>
+          <div class="project-cat" data-i18n="pr-hubbix-cat">SaaS · Bâtiment</div>
+          <div class="project-year">2022–25</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="citymoov-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/citymoov-miniature.png" alt="City Moov — application mobilité" data-placeholder="City Moov — application mobilité">
+        <a class="project-row" href="openline-case-study.html" data-sector="tech">
+          <span class="project-num" aria-hidden="true">05</span>
+          <div class="project-main">
+            <h2 class="project-name">EBP Open Line</h2>
+            <p class="project-desc" data-i18n="pr-openline-desc">Améliorer l'expérience d'un logiciel historique, écran après écran, sans pouvoir le refondre.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="citymoov-tag">Mobilité · Accessibilité</div>
-              <div class="project-date">2025</div>
-            </div>
-            <div class="project-title">City Moov</div>
-            <div class="project-blurb" data-i18n="gal-citymoov-blurb">Prototype de mobilité intégrée pensé pour la transition écologique et l'accessibilité.</div>
-          </div>
+          <div class="project-cat" data-i18n="pr-openline-cat">Logiciel historique</div>
+          <div class="project-year" data-i18n="pr-openline-year">Depuis 2022</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="finance-case-study.html">
-          <div class="project-thumb">
-            <img class="photo photo-align-top-left" src="images/finance-hero.png" alt="Finance embarquée + IA" data-placeholder="Finance embarquée + IA">
+        <a class="project-row" href="finance-case-study.html" data-sector="tech">
+          <span class="project-num" aria-hidden="true">06</span>
+          <div class="project-main">
+            <h2 class="project-name" data-i18n="feat-finance-title">Finance embarquée</h2>
+            <p class="project-desc" data-i18n="pr-finance-desc">Parcours d'activation de compte professionnel et co-conception d'un chatbot métier.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="feat-finance-tag">Embedded Finance</div>
-              <div class="project-date">2025</div>
-            </div>
-            <div class="project-title" data-i18n="feat-finance-title">Finance embarquée</div>
-            <div class="project-blurb" data-i18n="feat-finance-blurb">Parcours d'activation de compte pro et co-conception d'un chatbot métier.</div>
-          </div>
+          <div class="project-cat">Fintech</div>
+          <div class="project-year">2025</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="cegid-case-study.html">
-          <div class="project-thumb">
-            <img class="photo photo-align-center" src="images/cegid-hero.jpg" alt="Cegid — Brand Redesign 2026" data-placeholder="Cegid — Brand Redesign 2026">
+        <a class="project-row" href="cegid-case-study.html" data-sector="tech">
+          <span class="project-num" aria-hidden="true">07</span>
+          <div class="project-main">
+            <h2 class="project-name">Cegid</h2>
+            <p class="project-desc" data-i18n="pr-cegid-desc">Tests de directions artistiques pour orienter la refonte de la marque et de son design system.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag">Design System</div>
-              <div class="project-date">2025</div>
-            </div>
-            <div class="project-title" data-i18n="feat-cegid-title">Cegid — Refonte marque &amp; DS</div>
-            <div class="project-blurb" data-i18n="feat-cegid-blurb">Tests de 5 directions artistiques auprès de 100 utilisateurs pour orienter la marque.</div>
-          </div>
+          <div class="project-cat" data-i18n="pr-cegid-cat">Marque &amp; design system</div>
+          <div class="project-year">2025</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="yij-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/yij-hero.png" alt="Yvelines Info Jeunes — refonte site" data-placeholder="Yvelines Info Jeunes — refonte site">
+        <a class="project-row" href="hermes-case-study.html" data-sector="luxe">
+          <span class="project-num" aria-hidden="true">08</span>
+          <div class="project-main">
+            <h2 class="project-name">Hermès</h2>
+            <p class="project-desc" data-i18n="pr-hermes-desc">Exploration des codes visuels et de l'expérience du luxe, à travers Hermès.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="yij-tag">Freelance · Web</div>
-              <div class="project-date">2021–2022</div>
-            </div>
-            <div class="project-title">Yvelines Info Jeunes</div>
-            <div class="project-blurb" data-i18n="gal-yij-blurb">Refonte complète d'un site jeunesse, de la recherche utilisateurs au développement WordPress.</div>
-          </div>
+          <div class="project-cat" data-i18n="pr-hermes-cat">Luxe · E-commerce</div>
+          <div class="project-year">2025</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="cep-case-study.html">
-          <div class="project-thumb">
-            <img class="photo" src="images/cep-idf.png" alt="CEP Paritaire IDF &amp; Crésus IDF" data-placeholder="CEP Paritaire IDF &amp; Crésus IDF">
+        <a class="project-row" href="yij-case-study.html" data-sector="web">
+          <span class="project-num" aria-hidden="true">09</span>
+          <div class="project-main">
+            <h2 class="project-name">Yvelines Info Jeunes</h2>
+            <p class="project-desc" data-i18n="pr-yij-desc">Refonte complète d'un site jeunesse, de la recherche utilisateurs au développement WordPress.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="cep-tag">Freelance · Institutionnel</div>
-              <div class="project-date">2020</div>
-            </div>
-            <div class="project-title">CEP Paritaire IDF &amp; Crésus IDF</div>
-            <div class="project-blurb" data-i18n="gal-cep-blurb">Site responsive multi-publics et refonte de parcours pour deux structures institutionnelles.</div>
-          </div>
+          <div class="project-cat">Web · Freelance</div>
+          <div class="project-year">2021–22</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="project-card" href="hermes-case-study.html">
-          <div class="project-thumb">
-            <img class="photo photo-align-top" src="images/hermes-page.png" alt="Hermès — explorations" data-placeholder="Hermès — explorations">
+        <a class="project-row" href="cep-case-study.html" data-sector="web">
+          <span class="project-num" aria-hidden="true">10</span>
+          <div class="project-main">
+            <h2 class="project-name">CEP Paritaire IDF &amp; Crésus</h2>
+            <p class="project-desc" data-i18n="pr-cep-desc">Site responsive multi-publics et refonte de parcours pour deux structures institutionnelles.</p>
           </div>
-          <div class="project-body">
-            <div class="project-meta">
-              <div class="project-tag" data-i18n="luxe-tag">Coup de cœur · Luxe</div>
-              <div class="project-date">2025</div>
-            </div>
-            <div class="project-title">Hermès</div>
-            <div class="project-blurb" data-i18n="gal-luxe-blurb">Exploration des codes visuels et de l'UX du secteur du luxe, à travers Hermès.</div>
-          </div>
+          <div class="project-cat">Web · Freelance</div>
+          <div class="project-year">2020</div>
+          <span class="project-arrow" aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -450,23 +731,17 @@
       </div>
     </div>
 
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div class="footer-links">
-          <span data-i18n="footer-copyright">© Edwine Mathieu — Product Designer</span>
-          <a href="tel:+33760206796">+33 7 60 20 67 96</a>
-        </div>
-        <div class="footer-links">
-          <a href="https://linkedin.com/in/edwine-mathieu-ux-ui-designer" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://behance.net/edmat" target="_blank" rel="noopener">Behance</a>
-          <a href="mailto:edwmathieu@gmail.com" data-i18n="footer-email">Email</a>
-        </div>
-      </div>
-    </footer>
   </section>
 </main>
 
-<img class="cursor-sticker" id="cv-cursor-sticker" src="images/cv-cursor.png" alt="" aria-hidden="true">
+  <footer class="site-end">
+    <p class="site-end-title"><span data-i18n="end-before">Explorons</span> <em data-i18n="end-accent">la suite</em> <span data-i18n="end-after">ensemble.</span></p>
+    <div class="site-end-links">
+      <a href="https://linkedin.com/in/edwine-mathieu-ux-ui-designer" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://behance.net/edmat" target="_blank" rel="noopener">Behance</a>
+      <a href="mailto:edwmathieu@gmail.com">edwmathieu@gmail.com</a>
+    </div>
+  </footer>
 
 <script src="js/script.js"></script>
 </body>

@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="doc-title">Cegid — Étude de cas</title>
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="icon" type="image/png" href="images/favicon.png?v=3">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=3">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  :root { --accent: oklch(0.5 0.13 258); --accent-soft: oklch(0.95 0.008 90); --accent-border: oklch(0.85 0.03 258); --bg-app: oklch(0.985 0.004 90); --text-main: oklch(0.22 0.01 260); --text-body: oklch(0.3 0.01 260); --text-muted: oklch(0.45 0.01 260); --text-faint: oklch(0.5 0.01 260); --border-soft: oklch(0.92 0.005 90); --border-light: oklch(0.9 0.005 90); }
+  :root { --accent: #A8653F; --accent-soft: oklch(0.95 0.008 90); --accent-border: #E8D4C8; --bg-app: oklch(0.985 0.004 90); --text-main: oklch(0.22 0.01 260); --text-body: oklch(0.3 0.01 260); --text-muted: oklch(0.45 0.01 260); --text-faint: oklch(0.5 0.01 260); --border-soft: oklch(0.92 0.005 90); --border-light: oklch(0.9 0.005 90); }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg-app); color: var(--text-body); line-height: 1.65; }
+  body { font-family: var(--font-body); background: var(--bg-app); color: var(--text-body); line-height: 1.65; }
   .site-nav { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 20px 56px; background: oklch(0.985 0.004 90 / 0.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border-light); }
-  .back-pill { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; color: var(--text-main); text-decoration: none; }
+  .back-pill { font-family: var(--font-title); font-weight: 700; font-size: 15px; letter-spacing: -0.01em; color: var(--text-main); text-decoration: none; }
   .back-pill:hover { color: var(--accent); }
   .site-nav-links { display: flex; align-items: center; gap: 8px; }
   .site-nav-item { font-family: inherit; padding: 8px 16px; border-radius: 7px; font-size: 14px; font-weight: 600; color: var(--text-muted); text-decoration: none; transition: background .15s ease; }
@@ -25,12 +26,8 @@
   .lang-btn:hover { color: var(--text-main); }
   .lang-btn.is-active { background: white; color: var(--text-main); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
   .wrap { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
-  .page-footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  .page-footer .footer-links { display: flex; gap: 24px; font-size: 13px; color: var(--text-faint); }
-  .page-footer .footer-links a { color: inherit; text-decoration: none; }
-  .page-footer .footer-links a:hover { color: var(--accent); }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); text-transform: uppercase; margin-bottom: 14px; }
-  h1 { font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-main); margin: 0 0 12px; line-height: 1.1; }
+  h1 { font-family: var(--font-title); font-size: 40px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-main); margin: 0 0 12px; line-height: 1.1; }
   .meta-line { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 40px; padding-bottom: 40px; border-bottom: 1px solid var(--border-light); }
   .mini-carousel { position: relative; margin: 0 0 40px; }
   .mini-carousel-viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #fff; border: 1px solid var(--border-light); border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -51,7 +48,7 @@
   .lightbox-zoom { position: fixed; bottom: 20px; right: 24px; display: flex; gap: 8px; }
   .lightbox-zoom-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: oklch(1 0 0 / 0.12); color: white; font-size: 20px; font-weight: 600; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .lightbox-zoom-btn:hover { background: oklch(1 0 0 / 0.22); }
-  h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; margin: 32px 0 12px; }
+  h2 { font-family: var(--font-title); font-size: 22px; font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; margin: 32px 0 12px; }
   .case-block:first-of-type h2 { margin-top: 0; }
   p { margin: 0 0 16px; font-size: 15.5px; color: var(--text-body); }
   strong { font-weight: 600; color: var(--text-main); }
@@ -59,7 +56,7 @@
   ul.bullets li { font-size: 15.5px; color: var(--text-body); }
   .impact-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0 24px; }
   .impact-stat { background: white; border: 1px solid var(--border-light); border-radius: 14px; padding: 20px 16px; text-align: center; }
-  .impact-stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .impact-stat-value { font-family: var(--font-title); font-size: 26px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
   .impact-stat-label { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
   .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
   .pill { font-size: 13px; font-weight: 500; color: var(--text-main); background: white; border: 1px solid var(--border-light); border-radius: 100px; padding: 6px 14px; }
@@ -68,19 +65,25 @@
   .back-to-top[hidden] { display: none; }
   @media (max-width: 640px) { .site-nav { padding: 14px 20px; } .site-nav-links { gap: 2px; } .site-nav-item { padding: 7px 10px; font-size: 13px; } .wrap { padding: 40px 20px 96px; } h1 { font-size: 30px; } .impact-stats { grid-template-columns: 1fr; } }
 </style>
+<link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-<header class="site-nav">
-  <a href="index.html#view-projets" class="back-pill" data-i18n="nav-back">← Retour à la page projets</a>
-  <nav class="site-nav-links" aria-label="Navigation principale">
-    <a class="site-nav-item" href="index.html" data-i18n="nav-home">Accueil</a>
-    <a class="site-nav-item" href="index.html#view-projets" data-i18n="nav-projects">Projets</a>
-    <a class="site-nav-item" href="index.html#view-cv" data-i18n="nav-cv">CV</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><strong>Edwine Mathieu</strong> <span class="brand-role">— Product Designer</span></a>
+  <nav class="header-links" aria-label="Navigation principale">
+    <a class="header-link" href="index.html" data-i18n="nav-home">Accueil</a>
+    <a class="header-link" href="index.html#view-projets" data-i18n="nav-projects">Projets</a>
+    <a class="header-link" href="index.html#methode" data-i18n="nav-method">Méthode</a>
+    <a class="header-link" href="index.html#atelier" data-i18n="nav-studio">L'atelier</a>
+    <a class="header-link" href="index.html#view-cv" data-i18n="nav-cv">CV</a>
+  </nav>
+  <div class="header-actions">
     <div class="lang-switch" role="group" aria-label="Langue / Language">
       <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
-  </nav>
+    <a class="header-cta" href="mailto:edwmathieu@gmail.com" data-i18n="nav-contact">Me contacter</a>
+  </div>
 </header>
 
 <div class="wrap">
@@ -165,11 +168,16 @@
     <span class="pill">Data-Driven</span>
   </div>
 
-  <div class="page-footer">
-    <div class="footer-links"><a href="mailto:edwmathieu@gmail.com">edwmathieu@gmail.com</a><a href="tel:+33760206796">+33 7 60 20 67 96</a></div>
-    <div class="footer-links"><a href="https://linkedin.com/in/edwine-mathieu-ux-ui-designer" target="_blank" rel="noopener">LinkedIn</a><a href="https://behance.net/edmat" target="_blank" rel="noopener">Behance</a></div>
-  </div>
 </div>
+
+<footer class="site-end">
+  <p class="site-end-title"><span data-i18n="end-before">Explorons</span> <em data-i18n="end-accent">la suite</em> <span data-i18n="end-after">ensemble.</span></p>
+  <div class="site-end-links">
+    <a href="https://linkedin.com/in/edwine-mathieu-ux-ui-designer" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://behance.net/edmat" target="_blank" rel="noopener">Behance</a>
+    <a href="mailto:edwmathieu@gmail.com">edwmathieu@gmail.com</a>
+  </div>
+</footer>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <button type="button" class="lightbox-close" aria-label="Fermer">&times;</button>
@@ -241,6 +249,12 @@
 
 <script>
   var TRANSLATIONS_EN = {
+    'end-before': "Let's explore",
+    'end-accent': "what's next",
+    'end-after': 'together.',
+    'nav-method': 'Method',
+    'nav-studio': 'Studio',
+    'nav-contact': 'Contact me',
     'doc-title': 'Cegid — Case study',
     'nav-back': '← Back to portfolio', 'nav-home': 'Home', 'nav-cv': 'Resume', 'nav-projects': 'Projects',
     'cs-eyebrow': 'Case study',

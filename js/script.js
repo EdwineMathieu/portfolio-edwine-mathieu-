@@ -10,9 +10,8 @@
     window.scrollTo(0, 0);
   }
 
-  var navItems = document.querySelectorAll('.nav-item');
+  var navItems = document.querySelectorAll('.header-link[data-view]');
   var views = document.querySelectorAll('.view');
-  var cvCursorSticker = document.getElementById('cv-cursor-sticker');
 
   function showView(name, anchorId) {
     views.forEach(function (view) {
@@ -25,14 +24,11 @@
         // reading getBoundingClientRect() right after the class toggle
         // forces the browser to lay out synchronously, so this sees the
         // up-to-date (now visible) geometry without waiting on rAF.
-        view.querySelectorAll('.expertise-pills, .stats-sweep, .project-gallery').forEach(function (el) {
+        view.querySelectorAll('.expertise-pills, .stats-sweep, .journey, .illu-eye').forEach(function (el) {
           if (el.__sweepCheck) el.__sweepCheck();
         });
       }
     });
-    if (cvCursorSticker && name !== 'cv') {
-      cvCursorSticker.classList.remove('is-active');
-    }
     navItems.forEach(function (item) {
       var isActive = item.dataset.view === name;
       item.classList.toggle('is-active', isActive);
@@ -43,7 +39,9 @@
       }
     });
 
-    if (anchorId) {
+    // A link to a whole view starts at the top: scrolling to the section itself
+    // would slide its title under the sticky header.
+    if (anchorId && anchorId !== 'view-' + name) {
       var target = document.getElementById(anchorId);
       if (target) target.scrollIntoView();
     } else {
@@ -64,37 +62,11 @@
     });
   });
 
-  // CV page: a small sticker follows the cursor, offset beside it.
-  var cvView = document.querySelector('[data-view-panel="cv"]');
-  if (cvCursorSticker && cvView) {
-    document.addEventListener('mousemove', function (e) {
-      if (!cvView.classList.contains('is-active')) return;
-      cvCursorSticker.classList.add('is-active');
-      cvCursorSticker.style.left = e.clientX + 'px';
-      cvCursorSticker.style.top = e.clientY + 'px';
-    });
-
-    // Swaps the sticker's image while hovering specific CV sections.
-    var defaultStickerSrc = cvCursorSticker.getAttribute('src');
-    [
-      { el: document.getElementById('cv-skills'), src: 'images/cv-cursor-coffee.png' },
-      { el: document.getElementById('cv-education'), src: 'images/cv-cursor-book.png' }
-    ].forEach(function (entry) {
-      if (!entry.el) return;
-      entry.el.addEventListener('mouseenter', function () {
-        cvCursorSticker.src = entry.src;
-      });
-      entry.el.addEventListener('mouseleave', function () {
-        cvCursorSticker.src = defaultStickerSrc;
-      });
-    });
-  }
-
   // Email links: copy the address to the clipboard instead of triggering
   // the OS "choose a mail app" dialog. Falls back to mailto: if the
   // clipboard API is unavailable or denied.
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
-    var originalHTML = link.innerHTML;
+    var originalHTML = null;
     var revertTimer = null;
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -103,9 +75,11 @@
         window.location.href = link.href;
         return;
       }
+      // Remember the label shown right now (it depends on the language).
+      if (!link.classList.contains('is-copied')) originalHTML = link.innerHTML;
       navigator.clipboard.writeText(email).then(function () {
         clearTimeout(revertTimer);
-        link.textContent = document.documentElement.lang === 'en' ? 'Copied!' : 'Copié !';
+        link.textContent = document.documentElement.lang === 'en' ? 'Email copied!' : 'E-mail copié !';
         link.classList.add('is-copied');
         revertTimer = setTimeout(function () {
           link.innerHTML = originalHTML;
@@ -130,7 +104,7 @@
       item.style.animationDelay = (i * staggerMs) + 'ms';
       // Once the reveal animation finishes, drop it entirely so it stops
       // holding the transform/opacity and normal hover transitions (e.g.
-      // the project card lift) work again.
+      // the card lift) work again.
       item.addEventListener('animationend', function () {
         item.classList.add('reveal-done');
       });
@@ -161,7 +135,20 @@
 
   sweepUpReveal(document.querySelector('.expertise-pills'), '.pill', 90);
   sweepUpReveal(document.querySelector('.stats-sweep'), '.stat-card', 120);
-  sweepUpReveal(document.querySelector('.project-gallery'), '.project-card', 70);
+
+  // Explorer's itinerary: the drawings trace themselves once on screen.
+  var journey = document.querySelector('.journey');
+  if (journey && 'IntersectionObserver' in window) {
+    journey.classList.add('is-armed');
+    sweepUpReveal(journey, '.no-item', 0);
+  }
+
+  // The eye's outline traces itself the same way.
+  var eye = document.querySelector('.illu-eye');
+  if (eye && 'IntersectionObserver' in window) {
+    eye.classList.add('is-armed');
+    sweepUpReveal(eye, '.no-item', 0);
+  }
 
   // Deep link on load, e.g. index.html#view-cv: scroll to the view/anchor
   // matching the hash. The hash is stripped immediately so the browser's
@@ -183,41 +170,197 @@
     }, { once: true });
   });
 
+  // Projects page: sector filters and result count.
+  var projectRows = document.querySelectorAll('.project-row');
+  var filterButtons = document.querySelectorAll('.project-filters .filter-btn');
+  var projectCount = document.getElementById('project-count');
+
+  function updateProjectCount() {
+    if (!projectCount) return;
+    var n = document.querySelectorAll('.project-row:not([hidden])').length;
+    var word = document.documentElement.lang === 'en' ? 'project' : 'projet';
+    projectCount.textContent = n + ' ' + word + (n > 1 ? 's' : '');
+  }
+
+  filterButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.dataset.filter;
+      projectRows.forEach(function (row) {
+        row.hidden = filter !== 'all' && row.dataset.sector !== filter;
+      });
+      filterButtons.forEach(function (other) {
+        var isActive = other === btn;
+        other.classList.toggle('is-active', isActive);
+        other.setAttribute('aria-pressed', String(isActive));
+      });
+      updateProjectCount();
+    });
+  });
+
+  // Home page shortcuts: open the Projects page already filtered.
+  document.querySelectorAll('.hero-filters .filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showView('projets');
+      var match = document.querySelector('.project-filters [data-filter="' + btn.dataset.goto + '"]');
+      if (match) match.click();
+    });
+  });
+
   // Language toggle (FR default, EN dictionary). Original French markup is
   // captured once as the source of truth, so switching back to FR never
   // needs its own dictionary entries.
   var TRANSLATIONS_EN = {
+    'jt-cafe': 'Café',
+    'jt-cafe-verb': 'Observe',
+    'jt-museum': 'Museum',
+    'jt-museum-verb': 'Get inspired',
+    'jt-food': 'World cuisine',
+    'jt-food-verb': 'Taste',
+    'jt-metro': 'Metro',
+    'jt-metro-verb': 'Get around',
+    'jt-funicular': 'Funicular',
+    'jt-funicular-verb': 'Step back',
+    'jt-shop': 'Shop',
+    'jt-shop-verb': 'Touch',
+    'sk1-tag': 'Discovery',
+    'sk1-title': 'User research',
+    'sk1-text': 'Interviews, surveys, tests and synthesis to frame the right problem.',
+    'sk2-tag': 'Strategy',
+    'sk2-title': 'Product vision',
+    'sk2-text': 'Turning a business goal into journeys, priorities and a roadmap.',
+    'sk3-tag': 'Design',
+    'sk3-title': 'UX, UI and prototyping',
+    'sk3-text': 'From complex flows to detailed interfaces and testable Figma prototypes.',
+    'sk4-tag': 'System',
+    'sk4-title': 'Design system',
+    'sk4-text': 'Components, states and rules, with a shared contribution model.',
+    'sk5-tag': 'Collaboration',
+    'sk5-title': 'Facilitation',
+    'sk5-text': 'Workshops and trade-offs with PMs, developers and business teams.',
+    'sk6-tag': 'Innovation',
+    'sk6-title': 'AI and new uses',
+    'sk6-text': 'Conversational assistant, embedded finance, in-vehicle HMI.',
+    'journey-nature': 'NATURE',
+    'journey-nature-sub': 'Listening to living things',
+    'jt-nature': 'Nature',
+    'jt-nature-verb': 'Breathe',
+    'jk-cafe': 'Usage',
+    'jl-cafe': 'Café — Usage: EBP Hubbix Bâtiment case study',
+    'jk-museum': 'Inspiration',
+    'jl-museum': 'Museum — Inspiration: Cegid case study',
+    'jk-food': 'Diversity',
+    'jl-food': 'World cuisine — Diversity: CEP Paritaire case study',
+    'jk-metro': 'Journeys',
+    'jl-metro': 'Metro — Journeys: Embedded finance case study',
+    'jk-motorshow': 'Automotive',
+    'jl-motorshow': 'Paris Motor Show — Automotive: Automotive & Mobility case study',
+    'jk-funicular': 'Mobility',
+    'jl-funicular': 'Funicular — Mobility: City Moov case study',
+    'jk-shop': 'Luxury',
+    'jl-shop': 'Shop — Luxury: Hermès case study',
+    'jk-nature': 'Ecology',
+    'jl-nature': 'Nature — Ecology: City Moov case study',
+    'journey-label': 'Explorer’s notebook: café, Paris Motor Show, museum, funicular, world cuisine, shop, metro, nature',
+    'journey-cafe': 'CAFÉ',
+    'journey-cafe-sub': 'Observing habits',
+    'journey-cafe-sub2': 'first-hand',
+    'journey-museum': 'MUSEUM',
+    'journey-museum-sub': 'Drawing inspiration',
+    'journey-museum-sub2': 'from the state of the art',
+    'journey-museum-sub3': 'and sparking ideas',
+    'journey-food': 'WORLD CUISINE',
+    'journey-food-sub': 'Tasting other cultures',
+    'journey-bowl': 'the bowl',
+    'journey-chopsticks': 'chopsticks',
+    'journey-metro': 'METRO',
+    'journey-metro-sub': 'Getting around the city',
+    'journey-problem': 'The problem:',
+    'journey-problem2': 'Where are we going?',
+    'journey-motorshow': 'Paris Motor Show',
+    'journey-anticipate': 'Anticipate',
+    'journey-funicular': 'FUNICULAR',
+    'journey-funicular-sub': 'Seeing things from above',
+    'journey-shop': 'SHOP',
+    'journey-shop-sub': 'Touching the materials',
+    'filter-total': '10 projects',
+    'filter-all': 'See all',
+    'filter-label': 'You are hiring for',
+    'filter-luxury': 'Fashion &amp; luxury',
+    'filter-mobility': 'Mobility',
+    'filter-tech': 'Tech &amp; software',
+    'pr-agent-cat': 'Software · AI',
+    'pr-agent-desc': 'User research and product leadership to bring an AI assistant into the EBP Open Line suite.',
+    'pr-agent-title': 'EBP AI Assistant',
+    'pr-auto-cat': 'Mobility · HMI',
+    'pr-auto-desc': 'A digital cockpit for an electric vehicle, designed for calmer driving.',
+    'pr-cegid-cat': 'Brand &amp; design system',
+    'pr-cegid-desc': 'Testing art directions to steer the redesign of the brand and its design system.',
+    'pr-cep-desc': 'A responsive multi-audience site and journey redesign for two institutional organisations.',
+    'pr-citymoov-cat': 'Mobility · MaaS',
+    'pr-citymoov-desc': 'A shared-mobility prototype designed for the ecological transition and accessibility.',
+    'pr-finance-desc': 'Business account activation journey and co-design of a business chatbot.',
+    'pr-hermes-cat': 'Luxury · E-commerce',
+    'pr-hermes-desc': 'Exploring the visual codes and experience of luxury through Hermès.',
+    'pr-hubbix-cat': 'SaaS · Construction',
+    'pr-hubbix-desc': 'Invoicing software designed for tradespeople, from discovery to continuous improvement.',
+    'pr-openline-cat': 'Legacy software',
+    'pr-openline-desc': 'Improving a legacy product screen by screen, without being able to rebuild it.',
+    'pr-openline-year': 'Since 2022',
+    'pr-yij-desc': 'A complete redesign of a youth information site, from user research to WordPress development.',
+    'projets-intro': 'Ten projects, from business SaaS to AI, from mobility to luxury. Each title opens its case study.',
+    'illu-bino-label': 'A pair of binoculars looking up, then left and right',
+    'illu-bino-eyebrow': 'Observe',
+    'illu-bino-caption': 'Seeing beyond the screen.',
+    'illu-eye-label': 'Line drawing of an eye that blinks and looks left, then right',
+    'illu-eye-eyebrow': 'Observe',
+    'illu-eye-caption': 'Seeing, before designing.',
+    'illu-frame-label': 'Designing a frame in Figma: the frame is drawn, the mockup takes shape, a button gets selected',
+    'illu-frame-name': '# Home — Desktop',
+    'illu-frame-button': 'Button · 110 × 34',
+    'illu-frame-eyebrow': 'Design',
+    'illu-frame-caption': 'From sketch to frame.',
+    'projets-title': 'Seamless <em>work.</em>',
     'nav-accueil': 'Home',
     'nav-cv': 'Resume',
     'nav-projets': 'Projects',
+    'nav-method': 'Method',
+    'nav-studio': 'Studio',
+    'nav-contact': 'Contact me',
+    'method-eyebrow': 'Method',
+    'method-quote': '“Find the right problem, bring the right solution, evaluate it and optimise it.”',
+    'method-s1-title': 'Identify',
+    'method-s1-text': 'Discovery, user interviews and usage data analysis.',
+    'method-s2-title': 'Design',
+    'method-s2-text': 'Wireframes and prototypes, consistent with the design system.',
+    'method-s3-title': 'Evaluate',
+    'method-s3-text': 'User testing and an Early Adopter programme before launch.',
+    'method-s4-title': 'Optimise',
+    'method-s4-text': 'Continuous improvement after launch, based on observed usage.',
+    'offscreen-eyebrow': 'Off screen',
+    'offscreen-couture': 'Sewing',
+    'offscreen-peinture': 'Painting',
+    'offscreen-musees': 'Museums',
     'badge-available': 'Available for new projects',
-    'hero-name': 'Edwine Mathieu',
-    'hero-role': 'Senior Product Designer',
+    'hero-eyebrow': 'Product Designer · Explorer',
+    'hero-title': 'Shaping the<br>experiences <em>of<br>tomorrow.</em>',
     'hero-text': "6 years of experience leading SaaS products end-to-end — from discovery to launch — for French and international product teams, from invoicing SaaS to AI agent integration.",
-    'btn-voir-projets': 'View projects',
+    'stats-lead': 'A Product Designer who connects user needs, product and business.',
     'stat1-value': '6 years',
     'stat1-label': 'of product experience, from discovery to post-launch',
     'stat2-label': 'of the product cycle owned end-to-end',
     'stat3-label': 'collaboration with cross-functional teams',
     'about-eyebrow': 'About',
     'about-p1': "A product-management-minded Product Designer, I work across the full product lifecycle: understanding the problem in discovery, design, through to continuous post-launch improvement. I've had the chance to collaborate with cross-functional French and international teams, and to lead AI projects — integrating a conversational agent, redesigning design processes.",
-    'about-p2': 'My guiding principle: identify the right problem, deliver the right solution, evaluate it, and optimize it.',
     'expertise-eyebrow': 'Expertise',
     'pill-ux-design': 'UX Design',
     'pill-prototyping': 'Prototyping',
     'pill-workshop': 'Workshop facilitation',
     'pill-accessibility': 'Accessibility',
     'project-types-eyebrow': 'Project types',
-    'key-projects-title': 'Key projects',
-    'all-projects-link': 'All projects →',
-    'feat-hubbix-blurb': 'Invoicing designed for building-trade craftspeople — from discovery to launch.',
-    'feat-finance-tag': 'Embedded Finance',
     'feat-finance-title': 'Embedded finance',
-    'feat-finance-blurb': 'Business account activation journey and co-design of a business chatbot.',
-    'feat-cegid-title': 'Cegid — Brand &amp; DS redesign',
-    'feat-cegid-blurb': 'Tested 5 creative directions with 100 users to steer the brand.',
-    'footer-copyright': '© Edwine Mathieu — Product Designer',
-    'footer-email': 'Email',
+    'end-before': "Let's explore",
+    'end-accent': "what's next",
+    'end-after': 'together.',
 
     'cv-title': 'Background',
     'cv-intro': 'A product-management-minded Product Designer with 6 years of experience across the full product lifecycle — discovery, design, continuous improvement — in service of the product roadmap and business goals.',
@@ -257,38 +400,10 @@
     'edu2-title': 'Marcorel — BTS Graphic &amp; Web UX-UI Design',
     'edu3-title': "Université Rennes II — Master's &amp; Bachelor's in Information &amp; Communication",
 
-    'projets-title': 'Projects',
-    'projets-intro': 'Product case studies, from invoicing SaaS to AI agent integration, plus a few freelance projects and personal explorations.',
-
-    'gal-agent-ia-blurb': 'User research and product leadership for integrating an AI assistant into the EBP Open Line suite.',
-    'gal-citymoov-blurb': 'An integrated mobility prototype designed for the ecological transition and accessibility.',
-    'gal-automobile-blurb': 'A digital HMI cockpit for an electric vehicle — driver cluster and central screen.',
-    'gal-yij-blurb': 'A complete redesign of a youth-focused site, from user research to WordPress development.',
-    'gal-cep-blurb': 'A responsive multi-audience site and journey redesign for two institutional organizations.',
-    'gal-luxe-blurb': 'Exploring the visual codes and UX of the luxury sector through Hermès.',
-
-    'citymoov-tag': 'Mobility · Accessibility',
-    'automobile-tag': 'Automotive · Mobility',
-    'yij-tag': 'Freelance · Web',
-    'cep-tag': 'Freelance · Institutional',
-    'luxe-tag': 'Favorite · Luxury',
 
 
-    'agentia-tag': 'AI · Design Leadership',
-    'agentia-title': 'AI conversational agent — EBP Open Line',
-    'agentia-h1': 'Context',
-    'agentia-t1': 'Integrating a conversational agent into the EBP Open Line suite (Accounting, Building, Sales Management), paired with another Product Designer and the AI team (Product Owner, developers).',
-    'agentia-h2': 'Upstream framing',
-    'agentia-t2': "Upstream, I joined a Cegid working group dedicated to AI: observing and gathering user needs across the group's software, analyzing AI best practices, and formalizing them in an article shared across the whole Cegid group. This step let me understand AI usage across different software before framing the Open Line project.",
-    'agentia-h3': 'Leading user research',
-    'agentia-t3': 'Assigned to the Open Line products, I coordinated PM, marketing, sales, and the data team to identify needs and define the offer. I designed the interview guide from discussions with the cross-functional team (PM, PO, PMM, Marketing), then ran all the interviews, recorded while preserving participants\' anonymity. The recordings were analyzed with Dovetail, whose AI features helped categorize verbatims and generate topic-based summary videos, speeding up processing and reporting — the study was written up in Notion and presented to stakeholders. It revealed a contrasted adoption of AI: some users remained skeptical, fearing for their personal data, while others, already advanced in using AI ecosystems, saw it as essential for gaining visibility, streamlining their processes and easing decision-making, sometimes with precise expectations for the AI features they wanted in EBP software.',
-    'agentia-h4': 'Research scope',
-    'agentia-t4': '37 EBP clients surveyed on their relationship with AI through a quantitative survey run with the data team (January 2026). 14 EBP client companies (SMBs, from 1 to over 50 employees) interviewed between March 10 and 31, 2026, across the Accounting, Sales Management, Méca, and Building products.',
-    'agentia-h5': 'Results &amp; follow-up',
-    'agentia-t5': 'The team built an internal dashboard to analyze prompt and token usage, identify recurring topics, and track how often the chatbot is used. Still being refined, this tool already delivers valuable insights into how the assistant is actually used.',
-    'agentia-t5b': 'This project deepened my understanding of AI\'s implications at every level, and pushed me to question and rethink the way I work: what is the user trying to do? How can AI help them? How is our product evolving with AI, how is the UX designer\'s craft evolving with it, and how do we meet these new challenges to keep the experience smooth, competitive, and compelling? How do we adapt to this new paradigm?',
-    'agentia-s1': 'clients surveyed (quant.)',
-    'agentia-s2': 'companies interviewed',
+
+
 
     'tag-ia': 'AI',
     'tag-coord': 'Cross-functional coordination',
@@ -322,10 +437,6 @@
     'cegid-h2': 'Results',
     'cegid-t2': 'Compared the projects against established criteria (color, usability...) to identify friction points and appealing elements, and to steer design decisions group-wide.',
 
-    'citymoov-h1': 'Context',
-    'citymoov-t1': 'A prototype for integrated mobility: ecological transition, multimodality, and territorial accessibility, combining public transport, carpooling, and car-sharing.',
-    'citymoov-h2': 'Approach',
-    'citymoov-t2': 'Reflections on decarbonization, energy sobriety, and journey flow. A dedicated accessibility track: rethinking the mobility experience for people with disabilities.',
 
     'pill-mobilite': 'Mobility',
 
@@ -349,8 +460,6 @@
 
     'tag-automobile': 'Automotive',
     'cockpit-link': 'View the animated prototype →',
-    'citymoov-link': "Prototype with Claude Design AI →",
-    'citymoov-figma-link': 'View the Figma prototype →',
 
     'eorizon-h0': 'Designing a seamless electric vehicle charging experience',
     'eorizon-questions-intro': 'This project led me to ask questions such as:',
@@ -370,23 +479,14 @@
     'eorizon-link': 'View the E-Orizon prototype →',
     'prototype-back': '← Back to portfolio',
 
-    'yij-h1': 'Mission',
-    'yij-t1': 'A full redesign of an overly dense, dated site. Figma mockups, interviews with young users, WordPress development. Handled print and digital communications (banners, flyers, social media).',
     'tag-uxwriting': 'UX Writing',
 
-    'cep-t1': 'Designed a responsive, accessible site for 3 audiences (employees, employers, staff representatives), brand identity, and institutional brochures.',
-    'cep-t2': 'Improved the appointment-booking journey and redesigned the interactive map of reception centers, with content optimized for search.',
     'tag-responsive': 'Responsive',
 
-    'luxe-h1': 'Personal exploration',
-    'luxe-t1': 'Exploring the digital world of Hermès to understand the visual codes and user experience of the luxury and fashion sector — how design elevates brand image while optimizing customer journeys.',
     'tag-luxe': 'Luxury',
 
     'tools-eyebrow': 'Tools',
     'lightbox-hint': 'Double-click to zoom — Esc to close',
-    'openline-tag': 'Legacy SaaS · EBP',
-    'openline-date': '2022–Present',
-    'openline-blurb': 'Improving the experience of legacy software without being able to rebuild it.',
     'exp1-period': '09/2022 – Present',
     'automobile-title': 'Automotive &amp; Mobility',
     'doc-title': 'Edwine Mathieu — Senior Product Designer',
@@ -421,32 +521,7 @@
       btn.setAttribute('aria-pressed', String(isActive));
     });
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
-    typewriterHeroRole();
-  }
-
-  // Types out the hero role (e.g. "Product Designer Senior") one letter at
-  // a time, as if on a typewriter. Re-run on language switch since
-  // applyLanguage() replaces the text instantly beforehand.
-  var heroRole = document.querySelector('.hero-role');
-  var typewriterTimer = null;
-
-  function typewriterHeroRole() {
-    if (!heroRole) return;
-    var fullText = heroRole.textContent;
-    clearTimeout(typewriterTimer);
-    heroRole.textContent = '';
-    heroRole.classList.add('is-typing');
-    var i = 0;
-    function step() {
-      heroRole.textContent = fullText.slice(0, i);
-      i++;
-      if (i <= fullText.length) {
-        typewriterTimer = setTimeout(step, 55);
-      } else {
-        heroRole.classList.remove('is-typing');
-      }
-    }
-    step();
+    updateProjectCount();
   }
 
   langButtons.forEach(function (btn) {
@@ -459,7 +534,5 @@
   try { savedLang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
   if (savedLang === 'en') {
     applyLanguage('en');
-  } else {
-    typewriterHeroRole();
   }
 })();
