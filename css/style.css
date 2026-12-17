@@ -1665,3 +1665,4 @@ a.is-copied {
 .j-link { cursor: pointer; }
 .j-link:focus-visible { outline: none; }
 .j-link:focus-visible .j-sel { opacity: 1; }
+.stats-lead .lead-accent { color: var(--accent-2); }

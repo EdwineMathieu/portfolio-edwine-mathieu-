@@ -192,3 +192,18 @@ h3 { font-size: 22px; }
   .site-end { flex-direction: column; align-items: flex-start; padding: 48px 24px; }
   .site-end-title { font-size: 30px; }
 }
+
+/* ===== Pages projet : titres en Instrument Sans ===== */
+body.case-page h1,
+body.case-page h2,
+body.case-page h3,
+body.case-page h4,
+body.case-page .case-title, body.case-page .case-usecases-title, body.case-page .case-usecase-title,
+body.case-page .case-wide-viewer-title, body.case-page .usecases-title, body.case-page .usecase-title,
+body.case-page .wide-viewer-title, body.case-page .jm-step-head, body.case-page .jm-transverse h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+body.case-page h1 { font-size: 44px; }
+@media (max-width: 640px) { body.case-page h1 { font-size: 32px; } }

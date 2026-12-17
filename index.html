@@ -22,7 +22,6 @@
     <button type="button" class="header-link is-active" data-view="accueil" aria-current="page" data-i18n="nav-accueil">Accueil</button>
     <button type="button" class="header-link" data-view="projets" data-i18n="nav-projets">Projets</button>
     <button type="button" class="header-link" data-nav="accueil" data-anchor="methode" data-i18n="nav-method">Méthode</button>
-    <button type="button" class="header-link" data-nav="accueil" data-anchor="atelier" data-i18n="nav-studio">L'atelier</button>
     <button type="button" class="header-link" data-view="cv" data-i18n="nav-cv">CV</button>
   </nav>
   <div class="header-actions">
@@ -97,7 +96,7 @@
     </section>
     </div>
 
-    <p class="stats-lead" data-i18n="stats-lead">Une Product Designer qui fait le lien entre les usages, le produit et le business.</p>
+    <p class="stats-lead" data-i18n="stats-lead">Une Product Designer qui fait <span class="lead-accent">le lien entre les usages, le produit et le business.</span></p>
 
     <section class="stats stats-sweep">
       <div class="stat-card">
@@ -113,6 +112,19 @@
         <div class="stat-label" data-i18n="stat3-label">collaboration avec équipes pluridisciplinaires</div>
       </div>
     </section>
+
+    <div class="home-section home-filters">
+      <div class="hero-filters" role="group" aria-labelledby="hero-filter-label">
+        <span class="filter-label" id="hero-filter-label" data-i18n="filter-label">Vous recrutez pour</span>
+        <span class="project-count" data-i18n="filter-total">10 projets</span>
+        <div class="hero-filter-list">
+          <button type="button" class="filter-btn is-active" data-goto="all" data-i18n="filter-all">Tout voir</button>
+          <button type="button" class="filter-btn" data-goto="mobilite" data-i18n="filter-mobility">Mobilité</button>
+          <button type="button" class="filter-btn" data-goto="luxe" data-i18n="filter-luxury">Mode &amp; luxe</button>
+          <button type="button" class="filter-btn" data-goto="tech" data-i18n="filter-tech">Tech &amp; logiciel</button>
+        </div>
+      </div>
+    </div>
 
     <section class="about">
       <div>
@@ -141,19 +153,6 @@
         </div>
       </div>
     </section>
-
-    <div class="home-section home-filters">
-      <div class="hero-filters" role="group" aria-labelledby="hero-filter-label">
-        <span class="filter-label" id="hero-filter-label" data-i18n="filter-label">Vous recrutez pour</span>
-        <span class="project-count" data-i18n="filter-total">10 projets</span>
-        <div class="hero-filter-list">
-          <button type="button" class="filter-btn is-active" data-goto="all" data-i18n="filter-all">Tout voir</button>
-          <button type="button" class="filter-btn" data-goto="mobilite" data-i18n="filter-mobility">Mobilité</button>
-          <button type="button" class="filter-btn" data-goto="luxe" data-i18n="filter-luxury">Mode &amp; luxe</button>
-          <button type="button" class="filter-btn" data-goto="tech" data-i18n="filter-tech">Tech &amp; logiciel</button>
-        </div>
-      </div>
-    </div>
 
     <section class="home-section" id="methode">
       <div class="eyebrow" data-i18n="method-eyebrow">Méthode</div>
@@ -241,22 +240,12 @@
       </ul>
     </section>
 
-    <section class="home-section" id="atelier">
-      <div class="eyebrow" data-i18n="offscreen-eyebrow">Hors écran</div>
-      <div class="pill-row">
-        <div class="pill pill-outline" data-i18n="offscreen-couture">Couture</div>
-        <div class="pill pill-outline" data-i18n="offscreen-peinture">Peinture</div>
-        <div class="pill pill-outline" data-i18n="offscreen-musees">Musées</div>
-      </div>
-    </section>
-
-    <div class="hero-band">
-    <section class="journey" aria-label="Carnet d’exploration : café, Mondial de l’Auto, musée, funiculaire, restaurant du monde, boutique, métro, nature" data-i18n="journey-label" data-i18n-attr="aria-label">
+    <div class="hero-band" id="atelier">
+    <section class="journey" aria-label="Carnet d’exploration : café, Mondial de l’Auto, musée, funiculaire, restaurant du monde, boutique, chantier, nature" data-i18n="journey-label" data-i18n-attr="aria-label">
       <svg viewBox="0 -48 1386 550"><path d="M0 250 C16.7 243.7 55.0 205.0 100 212 C145.0 219.0 213.3 292.0 270 292 C326.7 292.0 383.3 212.0 440 212 C496.7 212.0 553.3 292.0 610 292 C666.7 292.0 723.3 212.0 780 212 C836.7 212.0 893.3 292.0 950 292 C1006.7 292.0 1075.7 219.0 1120 212 C1176.7 212.0 1233.3 292.0 1290 292.0 C1340.0 292.0 1370.0 257.0 1386 250" fill="none" stroke="rgb(168, 101, 63)" stroke-width="2.5px" stroke-dasharray="2px, 9px" stroke-linecap="round"/>
 <text class="j-title" data-i18n="journey-cafe" x="100" y="-22" text-anchor="middle">CAFÉ</text>
 <text class="j-sub" data-i18n="journey-cafe-sub" x="100" y="6" text-anchor="middle">Observer les usages</text>
 <text class="j-sub" data-i18n="journey-cafe-sub2" x="100" y="30" text-anchor="middle">en immersion</text>
-<a class="j-link" href="hubbix-case-study.html" aria-label="Café — Usages : étude de cas EBP Hubbix Bâtiment" data-i18n="jl-cafe" data-i18n-attr="aria-label">
 <g class="j-spot" transform="matrix(1, 0, 0, 1, 20, 70)" style="--d: 0.30s;">
 <rect class="j-hit" x="-4" y="-130" width="170" height="270"/>
 <g><path d="M44 62 Q80 54 116 62 Q80 70 44 62" style="--L: 145.2;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="145.2px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M80 66 L80 102" style="--L: 36.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="36px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M64 105 Q80 98 96 105" style="--L: 33.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="33px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 49 L71 58 L85 58 L88 49 Z" style="--L: 53.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="53px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M88 51 Q96 52 87 56" style="--L: 10.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="10.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M63 59 Q78 63 93 59" style="--L: 30.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="30.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M128 106 L125 74 Q121 42 136 37 Q151 38 148 60 L143 106" style="--L: 150.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="150px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M117 74 L149 74" style="--L: 32.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="32px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
@@ -272,13 +261,11 @@
 <text class="j-tag-text" data-i18n="jk-cafe" x="202" y="143" text-anchor="middle">Usages</text>
 </g>
 </g>
-</a>
 
 <text class="j-title" data-i18n="journey-museum" x="440" y="-22" text-anchor="middle">MUSÉE</text>
 <text class="j-sub" data-i18n="journey-museum-sub" x="440" y="6" text-anchor="middle">S’inspirer des œuvres</text>
 <text class="j-sub" data-i18n="journey-museum-sub2" x="440" y="30" text-anchor="middle">de l’état de l’art</text>
 <text class="j-sub" data-i18n="journey-museum-sub3" x="440" y="54" text-anchor="middle">et générer des idées</text>
-<a class="j-link" href="cegid-case-study.html" aria-label="Musée — Inspiration : étude de cas Cegid" data-i18n="jl-museum" data-i18n-attr="aria-label">
 <g class="j-spot" transform="matrix(1, 0, 0, 1, 360, 68)" style="--d: 1.00s;">
 <rect class="j-hit" x="-4" y="-128" width="170" height="268"/>
 <g><path d="M36 100 L80 30 L124 100 Z" style="--L: 253.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="253.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M58 65 L102 65" style="--L: 44.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="44px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M47 83 L113 83" style="--L: 66.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="66px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M80 30 L66 100" style="--L: 71.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="71.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M80 30 L94 100" style="--L: 71.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="71.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M14 100 L146 100" style="--L: 132.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="132px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
@@ -294,11 +281,9 @@
 <text class="j-tag-text" data-i18n="jk-museum" x="213" y="143" text-anchor="middle">Inspiration</text>
 </g>
 </g>
-</a>
 
 <text class="j-title" data-i18n="journey-food" x="780" y="-22" text-anchor="middle">RESTAURANT DU MONDE</text>
 <text class="j-sub" data-i18n="journey-food-sub" x="780" y="6" text-anchor="middle">Goûter d’autres cultures</text>
-<a class="j-link" href="cep-case-study.html" aria-label="Restaurant du monde — Diversité : étude de cas CEP Paritaire" data-i18n="jl-food" data-i18n-attr="aria-label">
 <g class="j-spot" transform="matrix(1, 0, 0, 1, 700, 70)" style="--d: 1.70s;">
 <rect class="j-hit" x="-4" y="-130" width="170" height="270"/>
 <g><path d="M40 64 L120 64" style="--L: 80.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="80px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M42 64 Q80 108 118 64" style="--L: 90.6;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="90.6px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 96 L92 96" style="--L: 24.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="24px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M96 26 L122 60" style="--L: 42.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="42.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M107 22 L130 56" style="--L: 41.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="41px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M12 108 Q50 98 92 108 Q50 117 12 108" style="--L: 161.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="161.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M28 104 L34 110" style="--L: 8.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="8.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M44 103 L50 109" style="--L: 8.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="8.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M60 103 L66 109" style="--L: 8.5;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="8.5px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
@@ -321,23 +306,22 @@
 <text class="j-tag-text" data-i18n="jk-food" x="207" y="143" text-anchor="middle">Diversité</text>
 </g>
 </g>
-</a>
-<text class="j-title" data-i18n="journey-metro" x="1120" y="-22" text-anchor="middle">MÉTRO</text>
-<text class="j-sub" data-i18n="journey-metro-sub" x="1120" y="6" text-anchor="middle">Se déplacer en ville</text>
-<a class="j-link" href="finance-case-study.html" aria-label="Métro — Parcours : étude de cas Finance embarquée" data-i18n="jl-metro" data-i18n-attr="aria-label">
+<text class="j-title" data-i18n="journey-site" x="1120" y="-22" text-anchor="middle">CHANTIER</text>
+<text class="j-sub" data-i18n="journey-site-sub" x="1120" y="6" text-anchor="middle">Voir naître un bâtiment</text>
+<a class="j-link" href="hubbix-case-study.html" aria-label="Chantier — Bâtiment : étude de cas EBP Hubbix Bâtiment" data-i18n="jl-site" data-i18n-attr="aria-label">
 <g class="j-spot" transform="matrix(1, 0, 0, 1, 1040, 70)" style="--d: 2.40s;">
 <rect class="j-hit" x="-4" y="-130" width="170" height="270"/>
-<g><path d="M50 108 L50 52 Q50 24 66 19" style="--L: 95.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="95.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M110 108 L110 52 Q110 24 94 19" style="--L: 95.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="95.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M66 16 Q73 20 71 29 Q67 34 63 30 Q60 22 66 16" style="--L: 39.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="39.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M94 16 Q87 20 89 29 Q93 34 97 30 Q100 22 94 16" style="--L: 39.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="39.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M57 36 L103 36 L103 45 L57 45 Z" style="--L: 110.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="110px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M28 70 L50 70" style="--L: 22.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M110 70 L132 70" style="--L: 22.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="22px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M32 70 L32 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M38 70 L38 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M44 70 L44 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M116 70 L116 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M122 70 L122 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M128 70 L128 108" style="--L: 38.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="38px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M58 108 L58 100 L102 100 L102 108" style="--L: 60.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="60px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M64 100 L64 92 L96 92 L96 100" style="--L: 48.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="48px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
-<g><path d="M16 108 L144 108" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M63 40.5 L97 40.5" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
+<g><path d="M34 108 L34 72" style="--L: 36.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="36px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M54 108 L54 72" style="--L: 36.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="36px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M74 108 L74 72" style="--L: 36.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="36px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M94 108 L94 72" style="--L: 36.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="36px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M34 72 L34 54" style="--L: 18.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="18px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M94 72 L94 54" style="--L: 18.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="18px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 90 L98 90" style="--L: 68.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="68px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 72 L98 72" style="--L: 68.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="68px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M116 108 L116 26" style="--L: 82.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="82px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M124 108 L124 26" style="--L: 82.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="82px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M116 108 L124 96 L116 84 L124 72 L116 60 L124 48 L116 36 L124 26" style="--L: 99.3;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="99.3px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M52 26 L148 26" style="--L: 96.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="96px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M120 26 L120 16 L56 26" style="--L: 74.8;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="74.8px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M120 16 L146 26" style="--L: 27.9;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="27.9px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M64 26 L64 38" style="--L: 12.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="12px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M58 38 L70 38 L70 46 L58 46 Z" style="--L: 40.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="40px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M136 28 L146 28 L146 36 L136 36 Z" style="--L: 36.0;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="36px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
+<g><path d="M16 108 L144 108" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/><path d="M30 54 L98 54" fill="none" stroke="rgb(31, 79, 94)" stroke-dasharray="4px, 4px" stroke-linecap="round" stroke-width="1.4px"/></g><g class="j-sel">
 <rect class="j-frame" x="-2" y="14" width="164" height="104"/>
 <path class="j-handle" d="M-6 10h8v8h-8z M158 10h8v8h-8z M-6 114h8v8h-8z M158 114h8v8h-8z"/>
-<rect class="j-tag j-tag-petrol" x="-2" y="-8" width="54" height="18" rx="3"/>
-<text class="j-tag-text" data-i18n="jt-metro" x="25" y="5" text-anchor="middle">Métro</text>
-<rect class="j-tag j-tag-accent" x="92" y="121" width="78" height="18" rx="3"/>
-<text class="j-tag-text" data-i18n="jt-metro-verb" x="131" y="134" text-anchor="middle">Circuler</text>
+<rect class="j-tag j-tag-petrol" x="-2" y="-8" width="66" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-site" x="31" y="5" text-anchor="middle">Chantier</text>
+<rect class="j-tag j-tag-accent" x="92" y="121" width="84" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jt-site-verb" x="134" y="134" text-anchor="middle">Construire</text>
 <path class="j-cursor" d="M-14 118 l5 16 l3 -7 l7 -2 z"/>
-<rect class="j-tag j-tag-accent" x="-78" y="130" width="64" height="18" rx="3"/>
-<text class="j-tag-text" data-i18n="jk-metro" x="-46" y="143" text-anchor="middle">Parcours</text>
+<rect class="j-tag j-tag-accent" x="-80" y="130" width="66" height="18" rx="3"/>
+<text class="j-tag-text" data-i18n="jk-site" x="-47" y="143" text-anchor="middle">Bâtiment</text>
 </g>
 </g>
 </a>
@@ -405,7 +389,6 @@
 <text class="j-sub" data-i18n="journey-shop-sub" x="950" y="488" text-anchor="middle">Toucher la matière</text>
 <text class="j-title" data-i18n="journey-nature" x="1290" y="460" text-anchor="middle">NATURE</text>
 <text class="j-sub" data-i18n="journey-nature-sub" x="1290" y="488" text-anchor="middle">Écouter le vivant</text>
-<a class="j-link" href="citymoov-case-study.html" aria-label="Nature — Écologie : étude de cas City Moov" data-i18n="jl-nature" data-i18n-attr="aria-label">
 <g class="j-spot" transform="matrix(1, 0, 0, 1, 1210, 310)" style="--d: 2.75s;">
 <rect class="j-hit" x="-4" y="-6" width="170" height="196"/>
 <g><path d="M46 74 C28 72 28 48 46 46 C46 26 76 18 86 36 C106 32 116 56 100 66 C104 80 84 86 74 76 C66 86 48 86 46 74 Z" style="--L: 217.7;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="217.7px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 105 L68 66" style="--L: 39;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="39px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 86 L57 74" style="--L: 16.3;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="16.3px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M68 78 L81 65" style="--L: 18.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="18.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M123 40 L108 68 L116 68 L103 94 L143 94 L130 68 L138 68 Z" style="--L: 177.7;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="177.7px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M123 94 L123 106" style="--L: 12;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="12px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 106 L30 90" style="--L: 16;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="16px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 96 Q17 96 15 85 Q28 83 30 96" style="--L: 42;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="42px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M30 91 Q41 91 45 80 Q32 78 30 91" style="--L: 41.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="41.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/><path d="M12 108 Q80 100 148 108" style="--L: 136.4;" fill="none" stroke="rgb(29, 32, 36)" stroke-dasharray="136.4px" stroke-linecap="round" stroke-linejoin="round" stroke-width="2px"/></g>
@@ -420,7 +403,6 @@
 <rect class="j-tag j-tag-accent" x="-76" y="130" width="62" height="18" rx="3"/>
 <text class="j-tag-text" data-i18n="jk-nature" x="-45" y="143" text-anchor="middle">Écologie</text>
 </g></g>
-</a>
 <circle cx="100" cy="212" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
 <circle cx="270" cy="292" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
 <circle cx="440" cy="212" r="6" fill="#FAF9F6" stroke="rgb(29, 32, 36)" stroke-width="2px"/>
@@ -435,6 +417,15 @@
       </svg>
     </section>
     </div>
+
+    <section class="home-section atelier-tags">
+      <div class="eyebrow" data-i18n="offscreen-eyebrow">Hors écran</div>
+      <div class="pill-row">
+        <div class="pill pill-outline" data-i18n="offscreen-couture">Couture</div>
+        <div class="pill pill-outline" data-i18n="offscreen-peinture">Peinture</div>
+        <div class="pill pill-outline" data-i18n="offscreen-musees">Musées</div>
+      </div>
+    </section>
 
   </section>
 
@@ -560,7 +551,7 @@
   <section id="view-projets" class="view" data-view-panel="projets">
     <div class="page-wide">
       <header class="projects-head">
-        <h1 class="page-title" data-i18n="projets-title">Projets <em>sans couture.</em></h1>
+        <h1 class="page-title" data-i18n="projets-title">Projets sur mesure, <em>sans couture.</em></h1>
         <div class="projects-aside">
           <figure class="illu illu-frame">
             <svg viewBox="30 20 560 400" role="img" aria-label="Conception d’une frame dans Figma : la frame est tracée, la maquette se dessine, un bouton est sélectionné" data-i18n="illu-frame-label" data-i18n-attr="aria-label">
