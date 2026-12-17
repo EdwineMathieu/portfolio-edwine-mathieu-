@@ -1461,7 +1461,9 @@ a.is-copied {
   margin: 0 auto;
   padding: 0 32px 64px;
   overflow-x: auto;
+  scrollbar-width: none;
 }
+.journey::-webkit-scrollbar { display: none; }
 .journey svg { display: block; width: 100%; min-width: 960px; height: auto; }
 
 /* Les traits se dessinent à l'arrivée à l'écran, puis le curseur parcourt l'itinéraire. */
