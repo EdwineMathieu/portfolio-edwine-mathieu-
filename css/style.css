@@ -1668,3 +1668,14 @@ a.is-copied {
 .j-link:focus-visible { outline: none; }
 .j-link:focus-visible .j-sel { opacity: 1; }
 .stats-lead .lead-accent { color: var(--accent-2); }
+
+/* CV : principe directeur et périmètre des postes */
+.cv-principle { margin-bottom: 56px; padding: 28px 32px; border-radius: 12px; background: #1F4F5E; }
+.cv-principle-label { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #EBC3A6; }
+.cv-principle p { margin: 10px 0 0; font-family: var(--font-title); font-style: italic; font-size: 28px; line-height: 1.25; color: #FFFFFF; text-wrap: balance; }
+.experience-title:has(+ .experience-scope) { margin-bottom: 4px; }
+.experience-scope { margin-bottom: 12px; font-size: 14px; color: #8F5232; }
+@media (max-width: 600px) {
+  .cv-principle { margin-bottom: 40px; padding: 22px 20px; }
+  .cv-principle p { font-size: 23px; }
+}
